@@ -17,7 +17,7 @@ final class MarketStore {
     private(set) var generatedAt: Date?
     private(set) var status: Status = .idle
 
-    static let defaultSources = [
+    nonisolated static let defaultSources: [URL] = [
         URL(string: "https://raw.githubusercontent.com/pmaxai/flohmarkt/data/events.json")!,
     ]
     static let staleAfter: TimeInterval = 30 * 60
