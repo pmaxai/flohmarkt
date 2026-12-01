@@ -7,7 +7,8 @@ struct MapScreen: View {
     @Environment(LocationManager.self) private var location
     @Environment(\.openURL) private var openURL
 
-    @State private var dayOffset = 0
+    /// `-mapDayOffset 4` as launch argument preselects a day (used for screenshots).
+    @State private var dayOffset = min(max(UserDefaults.standard.integer(forKey: "mapDayOffset"), 0), 6)
     @State private var position: MapCameraPosition = .region(MapScreen.austria)
     @State private var selectedID: String?
     @State private var showList = false

@@ -1,0 +1,88 @@
+name: Screenshots
+
+# Runs the app in the iOS simulator (location: Vienna) with live data and
+# pushes screenshots of the main screens to the `screenshots` branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      BUNDLE_ID: com.pmaxai.flohmarkt
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install XcodeGen
+        run: brew install xcodegen xcbeautify
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Boot newest iPhone simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          best = None
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if ".iOS-" not in runtime:
+                  continue
+              version = tuple(int(x) for x in runtime.split(".iOS-")[1].split("-"))
+              for d in devices:
+                  if d["name"].startswith("iPhone") and "Pro" in d["name"] and "Max" not in d["name"] \
+                     and (best is None or version > best[0]):
+                      best = (version, d["udid"], d["name"])
+          print(best[1]); print(best, file=sys.stderr)
+          ')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Flohmarkt.xcodeproj -scheme Flohmarkt -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
+
+      - name: Take screenshots
+        run: |
+          OUT="$RUNNER_TEMP/shots"; mkdir -p "$OUT"
+          xcrun simctl install "$UDID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Flohmarkt.app"
+          xcrun simctl privacy "$UDID" grant location "$BUNDLE_ID"
+          xcrun simctl location "$UDID" set 48.2082,16.3738
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          shoot() {
+            name=$1; wait=$2; shift 2
+            xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE_ID" "$@"
+            sleep "$wait"
+            xcrun simctl io "$UDID" screenshot "$OUT/$name.png"
+          }
+          shoot 1-kalender 20 -initialTab calendar
+          shoot 2-karte 20 -initialTab map -mapDayOffset 4
+          shoot 3-detail 12 -initialTab calendar -openFirstMarket YES
+          shoot 4-favoriten 10 -initialTab favorites -demoFavorites YES
+          ls -la "$OUT"
+
+      - name: Push to screenshots branch
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          git init -q -b screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Screenshots from run ${{ github.run_id }}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
