@@ -1,0 +1,2000 @@
+{
+"addr|6.|1060|wien": {
+"lat": 48.194806,
+"lon": 16.352636,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:12+00:00"
+},
+"addr|alberstr 15|8010|graz st. leonhard": {
+"lat": 47.070531,
+"lon": 15.450549,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:23:31+00:00"
+},
+"addr|alfred fröhlich str 3|2201|seyring": {
+"lat": 48.338279,
+"lon": 16.46557,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:37+00:00"
+},
+"addr|alleenweg 4|4932|kirchheim im innkreis": {
+"lat": 48.209629,
+"lon": 13.356253,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:22:25+00:00"
+},
+"addr|allerheiligen 54|4320|allerheiligen im mühlkreis": {
+"lat": 48.300568,
+"lon": 14.645246,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:20:39+00:00"
+},
+"addr|alser strasse 17|1080|wien": {
+"lat": 48.214427,
+"lon": 16.35279,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:25:53+00:00"
+},
+"addr|alte poststrasse 470|8055|graz": {
+"lat": 47.031044,
+"lon": 15.430435,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:19:32+00:00"
+},
+"addr|am dreifaltigkeitsplatz|3500|krems": {
+"lat": 48.410464,
+"lon": 15.601292,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:23+00:00"
+},
+"addr|am garnmarkt|6840|götzis": {
+"lat": 47.336597,
+"lon": 9.646822,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:19:03+00:00"
+},
+"addr|am sägenkanal 14|6971|hard": {
+"lat": 47.493625,
+"lon": 9.691319,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:20:43+00:00"
+},
+"addr|andritzer reichsstrasse 172|8046|graz": {
+"lat": 47.10946,
+"lon": 15.402354,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:23:36+00:00"
+},
+"addr|angerer str. 14|1210|wien": {
+"lat": 48.258462,
+"lon": 16.401778,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:25:22+00:00"
+},
+"addr|angerer strasse 14|1210|wien": {
+"lat": 48.258462,
+"lon": 16.401778,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:47+00:00"
+},
+"addr|anton hermannstrasse 32|2513|möllersdorf, traiskirchen": {
+"lat": 48.028068,
+"lon": 16.30361,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:38+00:00"
+},
+"addr|arltgasse 34|1160|wien": {
+"lat": 48.209233,
+"lon": 16.319379,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:41+00:00"
+},
+"addr|aspersdorferstrasse 34|2020|hollabrunn": {
+"lat": 48.56946,
+"lon": 16.084089,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:17:47+00:00"
+},
+"addr|auböckplatz-franz josef strasse|4820|bad ischl": {
+"miss": true,
+"ts": "2026-12-01T19:23:20+00:00"
+},
+"addr|aumühlgasse 10|2020|hollabrunn": {
+"lat": 48.557415,
+"lon": 16.073295,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:15+00:00"
+},
+"addr|autokinostrasse 2|1220|wien / gross enzersdorf": {
+"miss": true,
+"ts": "2026-12-01T19:21:57+00:00"
+},
+"addr|badstubenweg 75|9500|villach": {
+"lat": 46.631118,
+"lon": 13.82616,
+"precision": "address",
+"state": "Kärnten",
+"ts": "2026-12-01T19:19:34+00:00"
+},
+"addr|bahnhofstr.20|4400|steyr": {
+"lat": 48.039654,
+"lon": 14.423527,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:24:43+00:00"
+},
+"addr|bahnhofstrasse 12|6858|schwarzach / vorarlberg": {
+"lat": 47.444809,
+"lon": 9.760649,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:24:07+00:00"
+},
+"addr|bahnhofstrasse 20|4400|steyr": {
+"lat": 48.039654,
+"lon": 14.423527,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:18:18+00:00"
+},
+"addr|bahnstrasse 18|2225|zistersdorf": {
+"lat": 48.545071,
+"lon": 16.769101,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:50+00:00"
+},
+"addr|barichgasse|1030|wien": {
+"lat": 48.197165,
+"lon": 16.391192,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:06+00:00"
+},
+"addr|bauergasse 8|2172|schrattenberg": {
+"lat": 48.728228,
+"lon": 16.718347,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:46+00:00"
+},
+"addr|baumgartner höhe 1|1140|wien": {
+"lat": 48.208438,
+"lon": 16.279786,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:11+00:00"
+},
+"addr|bei metro klagenfurt|9020|klagenfurt": {
+"miss": true,
+"ts": "2026-12-01T19:21:26+00:00"
+},
+"addr|bei schönwetter klessheim mielestrasse 1|5071|wals / siezenheim": {
+"miss": true,
+"ts": "2026-12-01T19:21:08+00:00"
+},
+"addr|bergstrasse 31c|8890|flums / schweiz": {
+"miss": true,
+"ts": "2026-12-01T19:19:18+00:00"
+},
+"addr|berufsschule längenfeldgasse 13|1120|wien": {
+"lat": 48.182935,
+"lon": 16.338389,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:25:28+00:00"
+},
+"addr|bodensdorf 9|3250|wieselburg": {
+"lat": 48.117723,
+"lon": 15.119978,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:52+00:00"
+},
+"addr|boschstrasse 9|4600|wels": {
+"lat": 48.16065,
+"lon": 14.04724,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:21:05+00:00"
+},
+"addr|brauhausstrasse 23|2320|rannersdorf": {
+"lat": 48.130844,
+"lon": 16.467662,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:02+00:00"
+},
+"addr|breitenfurterstrasse 352|1230|wien": {
+"lat": 48.137088,
+"lon": 16.28647,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:43+00:00"
+},
+"addr|brucknerstrasse 36|4910|ried im innkreis": {
+"lat": 48.208055,
+"lon": 13.481071,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:21:40+00:00"
+},
+"addr|brunntalstrasse 12|4662|steyrermuehl": {
+"lat": 47.991953,
+"lon": 13.807776,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:18:18+00:00"
+},
+"addr|buchfeldgasse 9|1080|wien": {
+"lat": 48.210408,
+"lon": 16.353256,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:38+00:00"
+},
+"addr|bürgergasse 3|6800|feldkirch": {
+"lat": 47.248324,
+"lon": 9.612547,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:20:27+00:00"
+},
+"addr|bürgerspitalgasse 4|1060|wien": {
+"lat": 48.192364,
+"lon": 16.342936,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:40+00:00"
+},
+"addr|campus wienerwald-odilienweg 1|3051|unterdambach": {
+"lat": 48.184688,
+"lon": 15.880683,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:36+00:00"
+},
+"addr|center west|8054|graz": {
+"lat": 47.033922,
+"lon": 15.416561,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:21:19+00:00"
+},
+"addr|cytastrasse|6176|völs": {
+"lat": 47.257453,
+"lon": 11.323653,
+"precision": "address",
+"state": "Tirol",
+"ts": "2026-12-01T19:21:18+00:00"
+},
+"addr|diendorfer weg 16|3493|hadersdorf am kamp": {
+"lat": 48.448463,
+"lon": 15.726187,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:05+00:00"
+},
+"addr|dr. adolf-schärf-str. 5|3100|st. pölten": {
+"lat": 48.223239,
+"lon": 15.638476,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:22:05+00:00"
+},
+"addr|dreifaltigkeitsplatz 55|3571|gars am kamp": {
+"lat": 48.596291,
+"lon": 15.658938,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:12+00:00"
+},
+"addr|edelhofgasse 15|1180|wien": {
+"lat": 48.228462,
+"lon": 16.345029,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:43+00:00"
+},
+"addr|eichelwang 2|6341|ebbs / tirol": {
+"lat": 47.604235,
+"lon": 12.194878,
+"precision": "address",
+"state": "Tirol",
+"ts": "2026-12-01T19:23:49+00:00"
+},
+"addr|ekazent hietzing hietzinger hauptstrasse 22|1130|wien": {
+"miss": true,
+"ts": "2026-12-01T19:21:45+00:00"
+},
+"addr|emling rübenplatz zwischen eferding und alkoven neben der b129|4072|emling 4072 alkoven": {
+"miss": true,
+"ts": "2026-12-01T19:25:34+00:00"
+},
+"addr|erlenweg 2|4633|kematen am innbach": {
+"lat": 48.175203,
+"lon": 13.851792,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:18:56+00:00"
+},
+"addr|eurospar vogau|8472|vogau - strass": {
+"lat": 46.739674,
+"lon": 15.60409,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:21:21+00:00"
+},
+"addr|fairmotel seminarraum|6850|dornbirn": {
+"miss": true,
+"ts": "2026-12-01T19:24:47+00:00"
+},
+"addr|fischachstrasse 39|5101|bergheim": {
+"lat": 47.848715,
+"lon": 13.030142,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:17:43+00:00"
+},
+"addr|fischauer gasse 122|2700|wiener neustadt": {
+"lat": 47.82214,
+"lon": 16.223942,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:52+00:00"
+},
+"addr|florianigasse 24|1080|wien": {
+"lat": 48.211925,
+"lon": 16.350289,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:46+00:00"
+},
+"addr|franzensbrückenstrasse 19|1020|wien": {
+"lat": 48.214258,
+"lon": 16.39177,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:23+00:00"
+},
+"addr|friedrich lintner platz|3003|gablitz": {
+"lat": 48.217948,
+"lon": 16.16573,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:17+00:00"
+},
+"addr|fritz hatschek str. 30|4844|regau": {
+"lat": 47.998946,
+"lon": 13.668104,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:20:57+00:00"
+},
+"addr|fritz-pregl-gasse 4|8073|feldkirchen bei graz": {
+"lat": 46.991497,
+"lon": 15.45905,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:18:02+00:00"
+},
+"addr|fuchsthallergasse 12|1090|wien": {
+"lat": 48.224941,
+"lon": 16.351401,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:26+00:00"
+},
+"addr|fuzo brühler strasse|2340|mödling": {
+"miss": true,
+"ts": "2026-12-01T19:19:26+00:00"
+},
+"addr|föhrenstrasse 55|7410|loipersdorf - kitzladen": {
+"lat": 47.3447,
+"lon": 16.07018,
+"precision": "address",
+"state": "Burgenland",
+"ts": "2026-12-01T19:20:33+00:00"
+},
+"addr|föhrenstrasse 55|7410|loipersdorf / kitzladen": {
+"lat": 47.3447,
+"lon": 16.07018,
+"precision": "address",
+"state": "Burgenland",
+"ts": "2026-12-01T19:25:17+00:00"
+},
+"addr|garagenpark-edisongasse 3|2130|mistelbach": {
+"miss": true,
+"ts": "2026-12-01T19:22:02+00:00"
+},
+"addr|gatterburggasse 2a|1190|wien": {
+"lat": 48.238942,
+"lon": 16.350043,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:21:36+00:00"
+},
+"addr|geblergasse 44|1170|wien": {
+"lat": 48.216546,
+"lon": 16.335159,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:01+00:00"
+},
+"addr|gemeindeplatz 4|4632|pichl bei wels": {
+"lat": 48.185082,
+"lon": 13.900328,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:20:12+00:00"
+},
+"addr|gesellenhausstrasse 1|4020|linz": {
+"lat": 48.298572,
+"lon": 14.289274,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:29+00:00"
+},
+"addr|getreidemarkt 10|1010|wien": {
+"lat": 48.201619,
+"lon": 16.363497,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:01+00:00"
+},
+"addr|gewerbeparkstrasse 10|1220|wien": {
+"lat": 48.245847,
+"lon": 16.462148,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:22:33+00:00"
+},
+"addr|gewerbeparkstrasse 12|1220|wien": {
+"lat": 48.245391,
+"lon": 16.461411,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:02+00:00"
+},
+"addr|gewerbeparkstrasse 13|1220|wien": {
+"lat": 48.245109,
+"lon": 16.462967,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:22:32+00:00"
+},
+"addr|gewerbeparkstrasse 4|1220|wien": {
+"lat": 48.247124,
+"lon": 16.463131,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:22:30+00:00"
+},
+"addr|goethestrasse 7|4614|marchtrenk": {
+"lat": 48.1948,
+"lon": 14.111155,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:22:24+00:00"
+},
+"addr|grazerstrasse 2|8403|lebring": {
+"lat": 46.858487,
+"lon": 15.535525,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:18:05+00:00"
+},
+"addr|greif center andechsstrasse 85|6020|innsbruck": {
+"lat": 47.264868,
+"lon": 11.427428,
+"precision": "address",
+"state": "Tirol",
+"ts": "2026-12-01T19:22:15+00:00"
+},
+"addr|grosser wörth 7|3484|grafenwörth": {
+"lat": 48.405704,
+"lon": 15.777019,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:48+00:00"
+},
+"addr|grub 4|4710|grieskirchen": {
+"lat": 48.220116,
+"lon": 13.772821,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:19:59+00:00"
+},
+"addr|guglgasse 8|1110|wien": {
+"lat": 48.184983,
+"lon": 16.419319,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:25:20+00:00"
+},
+"addr|gunoldstrasse 12|1190|wien": {
+"lat": 48.244087,
+"lon": 16.364598,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:13+00:00"
+},
+"addr|hafnerstrasse 2|4470|enns stadthalle": {
+"miss": true,
+"ts": "2026-12-01T19:21:29+00:00"
+},
+"addr|handelsweg 10|2542|kottingbrunn": {
+"lat": 47.948145,
+"lon": 16.220732,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:52+00:00"
+},
+"addr|hanggasse 31|6850|dornbirn": {
+"lat": 47.402566,
+"lon": 9.734317,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:19:04+00:00"
+},
+"addr|hanna arendtplatz 2|1220|wien": {
+"miss": true,
+"ts": "2026-12-01T19:18:48+00:00"
+},
+"addr|hans czettel platz 2|2630|ternitz": {
+"lat": 47.706374,
+"lon": 16.019701,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:22+00:00"
+},
+"addr|hasnerplatz|8010|graz": {
+"lat": 47.083298,
+"lon": 15.433479,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:19:35+00:00"
+},
+"addr|hatlerstrasse 7|6850|dornbirn": {
+"lat": 47.404123,
+"lon": 9.739954,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:20:32+00:00"
+},
+"addr|hauptplatz 12|3430|tulln": {
+"lat": 48.33036,
+"lon": 16.050896,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:22:06+00:00"
+},
+"addr|hauptplatz 1|2492|eggendorf": {
+"lat": 47.857018,
+"lon": 16.320144,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:29+00:00"
+},
+"addr|hauptplatz 1|8243|pinggau": {
+"lat": 47.444015,
+"lon": 16.065249,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:25:41+00:00"
+},
+"addr|hauptplatz 24|3931|schweiggers": {
+"lat": 48.667243,
+"lon": 15.063719,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:30+00:00"
+},
+"addr|hauptplatz 36|3925|arbesbach": {
+"miss": true,
+"ts": "2026-12-01T19:18:24+00:00"
+},
+"addr|hauptstrasse 15|2221|gross - schweinbarth": {
+"lat": 48.412835,
+"lon": 16.634967,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:47+00:00"
+},
+"addr|hauptstrasse 1|3394|aggsbach - dorf": {
+"lat": 48.292662,
+"lon": 15.407983,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:15+00:00"
+},
+"addr|hauptstrasse 1|4020|linz": {
+"lat": 48.309759,
+"lon": 14.283043,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:21:38+00:00"
+},
+"addr|hauptstrasse 93a|8786|rottenmann": {
+"lat": 47.52459,
+"lon": 14.341458,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:17:45+00:00"
+},
+"addr|haydngasse 11|8010|graz": {
+"lat": 47.069441,
+"lon": 15.448352,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:20:37+00:00"
+},
+"addr|heiligenstädterstrasse 152|1190|wien": {
+"lat": 48.25683,
+"lon": 16.366674,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:21+00:00"
+},
+"addr|heimgartenstrasse gegenüber erich schmid strasse|8600|bruck mur": {
+"miss": true,
+"ts": "2026-12-01T19:23:00+00:00"
+},
+"addr|herrenstrasse 4|4625|offenhausen": {
+"lat": 48.155043,
+"lon": 13.835318,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:32+00:00"
+},
+"addr|herta-schweigerstrasse 1|4400|steyr": {
+"lat": 48.057967,
+"lon": 14.438128,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:20:40+00:00"
+},
+"addr|herzgasse 86|1100|wien": {
+"lat": 48.16931,
+"lon": 16.365505,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:36+00:00"
+},
+"addr|hessenplatz 2|4400|steyr": {
+"lat": 48.038366,
+"lon": 14.42265,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:18:16+00:00"
+},
+"addr|himbergerstrasse 1|2322|zwölfaxing": {
+"lat": 48.109433,
+"lon": 16.462517,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:17:48+00:00"
+},
+"addr|hinterbergstrasse 4|3033|altlengbach": {
+"lat": 48.17006,
+"lon": 15.887027,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:55+00:00"
+},
+"addr|hirschengasse 5|1060|wien": {
+"lat": 48.193382,
+"lon": 16.348259,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:11+00:00"
+},
+"addr|hof bei straden 79|8345|straden": {
+"lat": 46.78852,
+"lon": 15.894524,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:19:40+00:00"
+},
+"addr|hormayrgasse 32|1170|wien": {
+"lat": 48.221834,
+"lon": 16.332116,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:20:28+00:00"
+},
+"addr|hütteldorfer str. 95|1150|wien": {
+"lat": 48.198975,
+"lon": 16.316887,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:59+00:00"
+},
+"addr|hütteldorfer strasse 95|1150|wien": {
+"lat": 48.198785,
+"lon": 16.316643,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:36+00:00"
+},
+"addr|ikeaplatz 4|4053|ansfelden": {
+"lat": 48.194904,
+"lon": 14.247076,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:21:04+00:00"
+},
+"addr|in der braike 8b|6900|bregenz": {
+"lat": 47.500685,
+"lon": 9.729114,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:20:42+00:00"
+},
+"addr|industriepark 20|4061|pasching": {
+"lat": 48.247701,
+"lon": 14.195802,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:20:55+00:00"
+},
+"addr|industriestrasse 1|2620|ramplach, wartmannstetten": {
+"lat": 47.70244,
+"lon": 16.088591,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:51+00:00"
+},
+"addr|industriestrasse 1|3200|obergrafendorf": {
+"lat": 48.143813,
+"lon": 15.545084,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:57+00:00"
+},
+"addr|industriestrasse 2|3680|persenbeug": {
+"lat": 48.189065,
+"lon": 15.096767,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:58+00:00"
+},
+"addr|industriestrasse 32|5600|st johann in pongau": {
+"miss": true,
+"ts": "2026-12-01T19:22:47+00:00"
+},
+"addr|industriestrasse 7|2752|wöllersdorf": {
+"lat": 47.85562,
+"lon": 16.199429,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:39+00:00"
+},
+"addr|industriezeile 76|4020|linz": {
+"lat": 48.300104,
+"lon": 14.318979,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:21:03+00:00"
+},
+"addr|irenäusgasse 3|1210|wien": {
+"lat": 48.292947,
+"lon": 16.388887,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:06+00:00"
+},
+"addr|jedleseer strasse 51a|1210|wien": {
+"lat": 48.259786,
+"lon": 16.387707,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:22:29+00:00"
+},
+"addr|johann nepomuk berger platz 6|1160|wien": {
+"lat": 48.212212,
+"lon": 16.326094,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:47+00:00"
+},
+"addr|kaiser franz josef strasse 17|6890|lustenau": {
+"lat": 47.422907,
+"lon": 9.659465,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:17:59+00:00"
+},
+"addr|kalterergasse|2340|mödling": {
+"miss": true,
+"ts": "2026-12-01T19:22:04+00:00"
+},
+"addr|karl feldbacher strasse 2|2650|payerbach": {
+"lat": 47.691077,
+"lon": 15.862022,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:04+00:00"
+},
+"addr|kinoplatz 1|8501|lieboch": {
+"lat": 46.956852,
+"lon": 15.347534,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:21:22+00:00"
+},
+"addr|kirchengasse 26|8990|bad aussee": {
+"lat": 47.611544,
+"lon": 13.788447,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:18:08+00:00"
+},
+"addr|kirchenplatz 18|2225|zistersdorf": {
+"lat": 48.544535,
+"lon": 16.761985,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:26+00:00"
+},
+"addr|kirchenplatz 3|2512|tribuswinkel": {
+"lat": 48.00625,
+"lon": 16.271812,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:03+00:00"
+},
+"addr|kirchenplatz 4|2482|münchendorf": {
+"lat": 48.029907,
+"lon": 16.378788,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:44+00:00"
+},
+"addr|kirchenstrasse 43a|5020|salzburg": {
+"lat": 47.825264,
+"lon": 13.049373,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:18:57+00:00"
+},
+"addr|kleingmainersaal morzgerstrasse 27|5020|salzburg": {
+"miss": true,
+"ts": "2026-12-01T19:23:41+00:00"
+},
+"addr|kleingmainersaal morzgerstrasse 27|5020|stadt salzburg": {
+"miss": true,
+"ts": "2026-12-01T19:24:56+00:00"
+},
+"addr|kletzlgutweg 3|5400|hallein": {
+"lat": 47.684227,
+"lon": 13.10723,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:24:19+00:00"
+},
+"addr|koloman-wallisch-platz|8600|bruck / mur": {
+"lat": 47.410281,
+"lon": 15.268835,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:22:27+00:00"
+},
+"addr|korneuburgerstrasse 26|2103|langenzersdorf": {
+"lat": 48.311396,
+"lon": 16.356013,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:37+00:00"
+},
+"addr|kranzgasse 10|1150|wien": {
+"lat": 48.189122,
+"lon": 16.333823,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:59+00:00"
+},
+"addr|kreuzstrasse 34|2112|korneuburg, harmannsdorf": {
+"lat": 48.437069,
+"lon": 16.405072,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:24:02+00:00"
+},
+"addr|kroisbach 29|8321|st. margarethen an der raab": {
+"lat": 47.039002,
+"lon": 15.735888,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:19:07+00:00"
+},
+"addr|kulturstrasse 1|2522|oberwaltersdorf": {
+"lat": 47.969133,
+"lon": 16.316324,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:17:58+00:00"
+},
+"addr|landwehrstrasse 6|1110|wien": {
+"lat": 48.168957,
+"lon": 16.472787,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:21:02+00:00"
+},
+"addr|lauriacumstrasse 4|4470|enns": {
+"lat": 48.217586,
+"lon": 14.469304,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:26+00:00"
+},
+"addr|leitersdorf i. r. 6|8330|feldbach": {
+"lat": 46.940118,
+"lon": 15.935935,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:20:00+00:00"
+},
+"addr|lengfelden 4|5101|bergheim": {
+"lat": 47.843862,
+"lon": 13.0433,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:20:32+00:00"
+},
+"addr|leonfeldner strasse 289|4040|linz": {
+"lat": 48.349358,
+"lon": 14.291885,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:23:09+00:00"
+},
+"addr|liesinger platz 1|1230|wien": {
+"lat": 48.135694,
+"lon": 16.283915,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:21:00+00:00"
+},
+"addr|lintnerplatz|3003|gablitz": {
+"lat": 48.217948,
+"lon": 16.16573,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:54+00:00"
+},
+"addr|linzerstrasse 2|4493|wolfern": {
+"lat": 48.086502,
+"lon": 14.369274,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:46+00:00"
+},
+"addr|linzerstrasse 2|4800|attnang - puchheim": {
+"lat": 48.019149,
+"lon": 13.721619,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:18:10+00:00"
+},
+"addr|lofererstrasse 33|6322|kirchbichl": {
+"lat": 47.494957,
+"lon": 12.092796,
+"precision": "address",
+"state": "Tirol",
+"ts": "2026-12-01T19:19:30+00:00"
+},
+"addr|längenfeldgasse 13|1120|wien": {
+"lat": 48.182832,
+"lon": 16.338009,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:22+00:00"
+},
+"addr|margaretenstrasse 38|1040|wien": {
+"lat": 48.195734,
+"lon": 16.363855,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:17+00:00"
+},
+"addr|margaretenstrasse 85|1050|wien": {
+"lat": 48.190608,
+"lon": 16.357568,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:44+00:00"
+},
+"addr|maria lanzendorferstrasse 1|2333|leopoldsdorf bei wien": {
+"miss": true,
+"ts": "2026-12-01T19:22:51+00:00"
+},
+"addr|mariazeller str. 254|3100|st. pölten": {
+"lat": 48.161891,
+"lon": 15.614382,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:31+00:00"
+},
+"addr|markt 50|3365|allhartsberg": {
+"lat": 48.026455,
+"lon": 14.792634,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:25+00:00"
+},
+"addr|mauer 3|3371|neumarkt / ybbs": {
+"lat": 48.135879,
+"lon": 15.047966,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:53+00:00"
+},
+"addr|maurer lange gasse 72|1230|wien": {
+"lat": 48.148039,
+"lon": 16.266581,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:49+00:00"
+},
+"addr|mauttorpromenade 7|5400|hallein": {
+"lat": 47.684804,
+"lon": 13.093476,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:19:02+00:00"
+},
+"addr|meiselstrasse 1|1150|wien": {
+"lat": 48.197206,
+"lon": 16.322958,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:45+00:00"
+},
+"addr|messefoyer der kärntner messen|9020|klagenfurt am wörthersee": {
+"miss": true,
+"ts": "2026-12-01T19:25:50+00:00"
+},
+"addr|messegelände|3430|tulln": {
+"lat": 48.326432,
+"lon": 16.035806,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:12+00:00"
+},
+"addr|messeplatz 1|4600|wels": {
+"lat": 48.15155,
+"lon": 14.017589,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:23:18+00:00"
+},
+"addr|metzgerstrasse 54|5101|bergheim": {
+"lat": 47.842548,
+"lon": 13.019886,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:20:58+00:00"
+},
+"addr|mitten in straning|3722|straning - grafenberg": {
+"miss": true,
+"ts": "2026-12-01T19:20:14+00:00"
+},
+"addr|morgenstrasse 1|6890|lustenau": {
+"lat": 47.42312,
+"lon": 9.659429,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:23:25+00:00"
+},
+"addr|morgerstrasse 27|5020|salzburg": {
+"miss": true,
+"ts": "2026-12-01T19:24:34+00:00"
+},
+"addr|moritschstrasse 2|9500|villach": {
+"lat": 46.612041,
+"lon": 13.846379,
+"precision": "address",
+"state": "Kärnten",
+"ts": "2026-12-01T19:22:21+00:00"
+},
+"addr|morzgerstrasse 27|5020|salzburg": {
+"lat": 47.780311,
+"lon": 13.056287,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:20:06+00:00"
+},
+"addr|museumsplatz 1|4662|steyrermühl (laakirchen)": {
+"miss": true,
+"ts": "2026-12-01T19:25:02+00:00"
+},
+"addr|mühlgasse 39|2020|hollabrunn": {
+"lat": 48.566053,
+"lon": 16.087298,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:46+00:00"
+},
+"addr|münchner bundesstrasse 116|5020|salzburg": {
+"lat": 47.830204,
+"lon": 13.004811,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:22:36+00:00"
+},
+"addr|neudorf 41|5231|schalchen": {
+"lat": 48.113637,
+"lon": 13.155101,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:11+00:00"
+},
+"addr|neues rathaus|4040|linz": {
+"lat": 48.309759,
+"lon": 14.283043,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:19:13+00:00"
+},
+"addr|neugasse 111|8200|gleisdorf": {
+"lat": 47.097445,
+"lon": 15.716118,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:19:33+00:00"
+},
+"addr|neukloster|2700|wiener neustadt": {
+"lat": 47.812282,
+"lon": 16.246877,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:17:50+00:00"
+},
+"addr|neulinggasse 10|1030|wien": {
+"lat": 48.199294,
+"lon": 16.391302,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:55+00:00"
+},
+"addr|neunkirchen am spitz|2620|neunkirchen": {
+"lat": 47.718471,
+"lon": 16.069745,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:05+00:00"
+},
+"addr|obere hauptstrasse 7|2451|au am leithaberge": {
+"lat": 47.924243,
+"lon": 16.556805,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:17:37+00:00"
+},
+"addr|oberer marktplatz 50|3920|gross gerungs": {
+"lat": 48.573696,
+"lon": 14.956846,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:29+00:00"
+},
+"addr|olympiaplatz 2|1020|wien": {
+"lat": 48.209519,
+"lon": 16.422985,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:22:28+00:00"
+},
+"addr|ortweingasse 2|3107|st. pölten": {
+"lat": 48.226763,
+"lon": 15.639402,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:43+00:00"
+},
+"addr|oswald redlich strasse 11a|1210|wien": {
+"lat": 48.273505,
+"lon": 16.441666,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:59+00:00"
+},
+"addr|ottakringer brauerei|1160|wien": {
+"lat": 48.212039,
+"lon": 16.323934,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:25:37+00:00"
+},
+"addr|ottakringer str. 217|1160|wien": {
+"lat": 48.214079,
+"lon": 16.308085,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:58+00:00"
+},
+"addr|ottakringer strasse 217|1160|wien": {
+"lat": 48.214079,
+"lon": 16.308085,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:48+00:00"
+},
+"addr|ottakringerstrasse / veronikagasse|1170|wien": {
+"miss": true,
+"ts": "2026-12-01T19:20:08+00:00"
+},
+"addr|paracelsusgasse 8|1030|wien": {
+"lat": 48.207123,
+"lon": 16.394586,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:19+00:00"
+},
+"addr|paschinger strasse 20|4060|leonding": {
+"lat": 48.273909,
+"lon": 14.265316,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:18:09+00:00"
+},
+"addr|paulustorgasse 13a|8010|graz": {
+"lat": 47.075189,
+"lon": 15.440013,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:22:26+00:00"
+},
+"addr|peter-mitterhofer-strasse 3|3300|amstetten": {
+"lat": 48.108901,
+"lon": 14.87902,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:27+00:00"
+},
+"addr|peter-rosegger-str. 38a|8053|graz": {
+"lat": 47.054258,
+"lon": 15.408691,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:18:36+00:00"
+},
+"addr|peter-rosegger-strasse 38a|8053|graz": {
+"lat": 47.054258,
+"lon": 15.408691,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:20:18+00:00"
+},
+"addr|pfarre mariahilf flohmarktkeller|6900|bregenz": {
+"miss": true,
+"ts": "2026-12-01T19:17:52+00:00"
+},
+"addr|pfarrplatz 1|4224|wartberg ob der aist": {
+"lat": 48.350367,
+"lon": 14.509318,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:24:05+00:00"
+},
+"addr|pfarrplatz 1|7361|kroatisch geresdorf": {
+"lat": 47.494097,
+"lon": 16.608368,
+"precision": "address",
+"state": "Burgenland",
+"ts": "2026-12-01T19:23:14+00:00"
+},
+"addr|pottendorfer strasse 280|2700|wiener neustadt": {
+"lat": 47.840915,
+"lon": 16.282845,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:37+00:00"
+},
+"addr|prager strasse 56|1210|wien": {
+"lat": 48.267458,
+"lon": 16.392787,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:20:45+00:00"
+},
+"addr|pramergasse 12|1090|wien": {
+"lat": 48.222058,
+"lon": 16.363259,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:18:03+00:00"
+},
+"addr|prinz-eugen-strasse 22|4020|linz": {
+"lat": 48.301206,
+"lon": 14.321478,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:22:07+00:00"
+},
+"addr|prinz-eugen-strasse 5|3512|mautern an der donau": {
+"lat": 48.38956,
+"lon": 15.577032,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:24:03+00:00"
+},
+"addr|pürrergasse 1|2801|katzelsdorf": {
+"lat": 47.781601,
+"lon": 16.270585,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:24+00:00"
+},
+"addr|raffaelgasse 1a|1200|wien": {
+"lat": 48.230704,
+"lon": 16.372147,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:54+00:00"
+},
+"addr|ramperstorffergasse 63|1050|wien": {
+"lat": 48.19029,
+"lon": 16.354912,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:51+00:00"
+},
+"addr|rathausplatz 25|3400|klosterneuburg": {
+"lat": 48.30494,
+"lon": 16.32637,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:24:52+00:00"
+},
+"addr|rathausplatz|3130|herzogenburg": {
+"lat": 48.285165,
+"lon": 15.69524,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:50+00:00"
+},
+"addr|reischachstrasse 3|1010|wien": {
+"lat": 48.210781,
+"lon": 16.383793,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:25:22+00:00"
+},
+"addr|rheinstrasse 7a|6845|hohenems": {
+"lat": 47.363842,
+"lon": 9.674288,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:23:14+00:00"
+},
+"addr|rotenlöwengasse 11|1090|wien": {
+"lat": 48.2245,
+"lon": 16.363901,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:39+00:00"
+},
+"addr|rudolfstrasse 23|4040|linz / urfahr": {
+"lat": 48.310049,
+"lon": 14.279661,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:24:04+00:00"
+},
+"addr|salzbergerstrasse 223|4600|wels": {
+"miss": true,
+"ts": "2026-12-01T19:25:43+00:00"
+},
+"addr|sandstrasse 8|4451|garsten": {
+"lat": 47.997582,
+"lon": 14.403191,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:22:13+00:00"
+},
+"addr|schegargasse 14a|1190|wien": {
+"lat": 48.234788,
+"lon": 16.351558,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:23:08+00:00"
+},
+"addr|schillerstrasse 16|3385|prinzersdorf": {
+"lat": 48.205283,
+"lon": 15.522911,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:27+00:00"
+},
+"addr|schlins burgweg 6|6824|schlins": {
+"miss": true,
+"ts": "2026-12-01T19:23:11+00:00"
+},
+"addr|schlins burgweg 8|6824|schlins gemeinde": {
+"miss": true,
+"ts": "2026-12-01T19:25:12+00:00"
+},
+"addr|schmiedgasse|3485|grunddorf, grafenegg": {
+"lat": 48.41089,
+"lon": 15.723359,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:24:52+00:00"
+},
+"addr|schopenhauerstrasse 25|1180|wien": {
+"lat": 48.223948,
+"lon": 16.342677,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:00+00:00"
+},
+"addr|schottenfeldgasse 29|1070|wien": {
+"lat": 48.199771,
+"lon": 16.342815,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:33+00:00"
+},
+"addr|schottwien 65|2641|schottwien": {
+"lat": 47.650106,
+"lon": 15.867525,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:21+00:00"
+},
+"addr|schulstrasse 1a|5112|lamprechtshausen": {
+"lat": 47.992834,
+"lon": 12.956352,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:20:59+00:00"
+},
+"addr|schöngrabern 8|2020|schöngrabern": {
+"lat": 48.59981,
+"lon": 16.067692,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:19+00:00"
+},
+"addr|schörflingerstrasse 14|4844|regau": {
+"lat": 47.989642,
+"lon": 13.708343,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:19:09+00:00"
+},
+"addr|seegasse 11|1090|wien": {
+"lat": 48.223368,
+"lon": 16.363631,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:15+00:00"
+},
+"addr|siemensstrasse 1|6063|rum bei innsbruck": {
+"miss": true,
+"ts": "2026-12-01T19:21:14+00:00"
+},
+"addr|sigmund-haffner-gasse 5|5020|salzburg": {
+"lat": 47.799631,
+"lon": 13.044544,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:19:10+00:00"
+},
+"addr|siriusstrasse 18|9020|klagenfurt am wörthersee": {
+"lat": 46.61859,
+"lon": 14.319886,
+"precision": "address",
+"state": "Kärnten",
+"ts": "2026-12-01T19:20:01+00:00"
+},
+"addr|sollenauerstrasse 2|2602|blumau / neurisshof": {
+"lat": 47.923972,
+"lon": 16.30398,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:21:38+00:00"
+},
+"addr|spinnerei 12|6845|hohenems": {
+"lat": 47.353238,
+"lon": 9.66607,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:20:41+00:00"
+},
+"addr|spitzenfabrikstrasse 2|3100|st. pölten / viehofen": {
+"lat": 48.231966,
+"lon": 15.647786,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:24+00:00"
+},
+"addr|st.-peter-hauptstrasse 85|8042|graz - st. peter": {
+"lat": 47.054529,
+"lon": 15.474277,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:22:58+00:00"
+},
+"addr|stadionstrasse 1|6020|innsbruck": {
+"lat": 47.256296,
+"lon": 11.412154,
+"precision": "address",
+"state": "Tirol",
+"ts": "2026-12-01T19:19:15+00:00"
+},
+"addr|stadlauerstrasse 41a|1220|wien": {
+"lat": 48.232779,
+"lon": 16.456544,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:24+00:00"
+},
+"addr|stadtplatz 13|4230|pregarten": {
+"lat": 48.355695,
+"lon": 14.530375,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:19:57+00:00"
+},
+"addr|staldenstrasse 5|6890|lustenau": {
+"lat": 47.428864,
+"lon": 9.663369,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:18:00+00:00"
+},
+"addr|steyrergasse 113|8010|graz": {
+"lat": 47.059987,
+"lon": 15.441534,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:23:22+00:00"
+},
+"addr|stöberplatz|1160|wien": {
+"lat": 48.221368,
+"lon": 16.317366,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:34+00:00"
+},
+"addr|sägemühle 2|2851|krumbach": {
+"lat": 47.503247,
+"lon": 16.204245,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:18+00:00"
+},
+"addr|sägemühle 2|2851|krumbach nö": {
+"lat": 47.503247,
+"lon": 16.204245,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:14+00:00"
+},
+"addr|südbahnstrasse 8|2544|leobersdorf": {
+"lat": 47.931422,
+"lon": 16.219681,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:45+00:00"
+},
+"addr|thayapark 37|2136|laa / thaya": {
+"lat": 48.711354,
+"lon": 16.372049,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:22:33+00:00"
+},
+"addr|triester strasse 200|8073|feldkirchen bei graz": {
+"lat": 46.995929,
+"lon": 15.452706,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:18:04+00:00"
+},
+"addr|triester strasse 8|2331|vösendorf": {
+"lat": 48.122422,
+"lon": 16.315673,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:20+00:00"
+},
+"addr|triglavstrasse 75|9500|villach": {
+"lat": 46.589622,
+"lon": 13.835324,
+"precision": "address",
+"state": "Kärnten",
+"ts": "2026-12-01T19:22:21+00:00"
+},
+"addr|töbeleweg 8|6840|götzis": {
+"lat": 47.331833,
+"lon": 9.64604,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:24:35+00:00"
+},
+"addr|uferstrasse 14|4594|untergrünburg": {
+"lat": 47.97062,
+"lon": 14.264351,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:20:55+00:00"
+},
+"addr|untere bachgasse 9|2340|mödling": {
+"lat": 48.08552,
+"lon": 16.299403,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:22:34+00:00"
+},
+"addr|untere landstrasse 65|3500|krems": {
+"lat": 48.41214,
+"lon": 15.604608,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:23:30+00:00"
+},
+"addr|veranstaltungshalle breitenfurt|2384|breitenfurt bei wien": {
+"miss": true,
+"ts": "2026-12-01T19:24:09+00:00"
+},
+"addr|volkshochschule per albin hansson siedlung ost|1100|wien": {
+"miss": true,
+"ts": "2026-12-01T19:24:17+00:00"
+},
+"addr|vorgartenstrasse 145|1020|wien": {
+"lat": 48.226607,
+"lon": 16.399237,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:37+00:00"
+},
+"addr|vs turnsaal|8082|kirchbach - zerlach": {
+"miss": true,
+"ts": "2026-12-01T19:25:39+00:00"
+},
+"addr|völkermarkterstrasse 274|9020|klagenfurt": {
+"lat": 46.628612,
+"lon": 14.356778,
+"precision": "address",
+"state": "Kärnten",
+"ts": "2026-12-01T19:22:20+00:00"
+},
+"addr|wachaustrasse 45|3385|prinzersdorf": {
+"lat": 48.205899,
+"lon": 15.508292,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:12+00:00"
+},
+"addr|wagramhalle|3470|kirchberg am wagram": {
+"lat": 48.435603,
+"lon": 15.901214,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:25:19+00:00"
+},
+"addr|waldschulgasse 3|2700|wiener neustadt": {
+"lat": 47.797907,
+"lon": 16.226847,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:51+00:00"
+},
+"addr|wallerseestrasse 57|5201|seekirchen": {
+"lat": 47.897637,
+"lon": 13.124845,
+"precision": "address",
+"state": "Salzburg",
+"ts": "2026-12-01T19:17:44+00:00"
+},
+"addr|westbahnstrasse 17|1070|wien": {
+"lat": 48.201555,
+"lon": 16.344716,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:19:44+00:00"
+},
+"addr|westbahnstrasse 40|1070|wien": {
+"lat": 48.202194,
+"lon": 16.342055,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:24:07+00:00"
+},
+"addr|wiener strasse 35a|8605|kapfenberg": {
+"lat": 47.444298,
+"lon": 15.291081,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-01T19:21:24+00:00"
+},
+"addr|wienerbergstrasse 27|1100|wien": {
+"lat": 48.16981,
+"lon": 16.338862,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:21:01+00:00"
+},
+"addr|wienersdorferstrasse 19|2514|traiskirchen": {
+"lat": 48.011002,
+"lon": 16.292584,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:16+00:00"
+},
+"addr|wienerstrasse 286|8051|graz": {
+"miss": true,
+"ts": "2026-12-01T19:22:17+00:00"
+},
+"addr|wienerstrasse 57|3100|st. pölten": {
+"lat": 48.202013,
+"lon": 15.523834,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:29+00:00"
+},
+"addr|wilhelminenstrasse 53|1160|wien": {
+"lat": 48.216831,
+"lon": 16.313374,
+"precision": "address",
+"state": null,
+"ts": "2026-12-01T19:17:54+00:00"
+},
+"addr|zeughausgasse 1|6020|innsbruck": {
+"lat": 47.270758,
+"lon": 11.407116,
+"precision": "address",
+"state": "Tirol",
+"ts": "2026-12-01T19:24:59+00:00"
+},
+"addr|ödenburgerstrasse 20|7033|pöttsching": {
+"lat": 47.795942,
+"lon": 16.385084,
+"precision": "address",
+"state": "Burgenland",
+"ts": "2026-12-01T19:19:31+00:00"
+},
+"addr|ötscherlandstrasse 48|3292|gaming": {
+"lat": 47.914927,
+"lon": 15.074513,
+"precision": "address",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:08+00:00"
+},
+"loc|1100|wien": {
+"lat": 48.208354,
+"lon": 16.372504,
+"precision": "locality",
+"state": null,
+"ts": "2026-12-01T19:24:17+00:00"
+},
+"loc|1130|wien": {
+"lat": 48.208354,
+"lon": 16.372504,
+"precision": "locality",
+"state": null,
+"ts": "2026-12-01T19:21:51+00:00"
+},
+"loc|1170|wien": {
+"lat": 48.208354,
+"lon": 16.372504,
+"precision": "locality",
+"state": null,
+"ts": "2026-12-01T19:20:09+00:00"
+},
+"loc|1220|wien": {
+"lat": 48.208354,
+"lon": 16.372504,
+"precision": "locality",
+"state": null,
+"ts": "2026-12-01T19:18:48+00:00"
+},
+"loc|1220|wien / gross enzersdorf": {
+"lat": 48.218885,
+"lon": 16.494907,
+"precision": "locality",
+"state": null,
+"ts": "2026-12-01T19:21:58+00:00"
+},
+"loc|2130|mistelbach": {
+"lat": 48.602308,
+"lon": 16.559478,
+"precision": "locality",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:22:02+00:00"
+},
+"loc|2333|leopoldsdorf bei wien": {
+"lat": 48.108706,
+"lon": 16.397159,
+"precision": "locality",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:22:57+00:00"
+},
+"loc|2340|mödling": {
+"lat": 48.085592,
+"lon": 16.283353,
+"precision": "locality",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:19:27+00:00"
+},
+"loc|2384|breitenfurt bei wien": {
+"lat": 48.136317,
+"lon": 16.171103,
+"precision": "locality",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:24:11+00:00"
+},
+"loc|3722|straning - grafenberg": {
+"lat": 48.625413,
+"lon": 15.86751,
+"precision": "locality",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:20:15+00:00"
+},
+"loc|3925|arbesbach": {
+"lat": 48.493984,
+"lon": 14.955296,
+"precision": "locality",
+"state": "Niederösterreich",
+"ts": "2026-12-01T19:18:25+00:00"
+},
+"loc|4072|emling 4072 alkoven": {
+"lat": 48.284397,
+"lon": 14.097518,
+"precision": "locality",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:36+00:00"
+},
+"loc|4470|enns stadthalle": {
+"lat": 48.210697,
+"lon": 14.460868,
+"precision": "locality",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:21:35+00:00"
+},
+"loc|4600|wels": {
+"lat": 48.156547,
+"lon": 14.024375,
+"precision": "locality",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:44+00:00"
+},
+"loc|4662|steyrermühl (laakirchen)": {
+"lat": 47.996983,
+"lon": 13.803536,
+"precision": "locality",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:25:08+00:00"
+},
+"loc|4820|bad ischl": {
+"lat": 47.71153,
+"lon": 13.623933,
+"precision": "locality",
+"state": "Oberösterreich",
+"ts": "2026-12-01T19:23:21+00:00"
+},
+"loc|5020|salzburg": {
+"lat": 47.798135,
+"lon": 13.046481,
+"precision": "locality",
+"state": "Salzburg",
+"ts": "2026-12-01T19:23:44+00:00"
+},
+"loc|5020|stadt salzburg": {
+"lat": 47.828709,
+"lon": 13.025384,
+"precision": "locality",
+"state": "Salzburg",
+"ts": "2026-12-01T19:24:57+00:00"
+},
+"loc|5071|wals / siezenheim": {
+"lat": 47.7986,
+"lon": 12.9807,
+"precision": "locality",
+"state": "Salzburg",
+"ts": "2026-12-01T19:21:12+00:00"
+},
+"loc|5600|st johann in pongau": {
+"lat": 47.346123,
+"lon": 13.218063,
+"precision": "locality",
+"state": "Salzburg",
+"ts": "2026-12-01T19:22:49+00:00"
+},
+"loc|6063|rum bei innsbruck": {
+"lat": 47.297411,
+"lon": 11.433925,
+"precision": "locality",
+"state": "Tirol",
+"ts": "2026-12-01T19:21:17+00:00"
+},
+"loc|6824|schlins": {
+"lat": 47.204946,
+"lon": 9.697875,
+"precision": "locality",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:23:12+00:00"
+},
+"loc|6824|schlins gemeinde": {
+"lat": 47.205843,
+"lon": 9.696344,
+"precision": "locality",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:25:14+00:00"
+},
+"loc|6850|dornbirn": {
+"lat": 47.413635,
+"lon": 9.742376,
+"precision": "locality",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:24:48+00:00"
+},
+"loc|6900|bregenz": {
+"lat": 47.502578,
+"lon": 9.747292,
+"precision": "locality",
+"state": "Vorarlberg",
+"ts": "2026-12-01T19:17:54+00:00"
+},
+"loc|8051|graz": {
+"lat": 47.070868,
+"lon": 15.438279,
+"precision": "locality",
+"state": "Steiermark",
+"ts": "2026-12-01T19:22:18+00:00"
+},
+"loc|8082|kirchbach - zerlach": {
+"lat": 46.935872,
+"lon": 15.65849,
+"precision": "locality",
+"state": "Steiermark",
+"ts": "2026-12-01T19:25:40+00:00"
+},
+"loc|8600|bruck mur": {
+"lat": 47.412199,
+"lon": 15.272167,
+"precision": "locality",
+"state": "Steiermark",
+"ts": "2026-12-01T19:23:01+00:00"
+},
+"loc|8890|flums / schweiz": {
+"miss": true,
+"ts": "2026-12-01T19:19:21+00:00"
+},
+"loc|9020|klagenfurt": {
+"lat": 46.623943,
+"lon": 14.307598,
+"precision": "locality",
+"state": "Kärnten",
+"ts": "2026-12-01T19:21:26+00:00"
+},
+"loc|9020|klagenfurt am wörthersee": {
+"lat": 46.623943,
+"lon": 14.307598,
+"precision": "locality",
+"state": "Kärnten",
+"ts": "2026-12-01T19:25:51+00:00"
+}
+}
