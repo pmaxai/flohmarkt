@@ -1,0 +1,24 @@
+name: Delete branch
+
+# Maintenance helper: removes a merged or temporary branch.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to delete
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BRANCH: ${{ inputs.branch }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          case "$BRANCH" in main|data|"") echo "Refusing to delete '$BRANCH'"; exit 1;; esac
+          git init -q tmp && cd tmp
+          git push "$REMOTE" --delete "$BRANCH"

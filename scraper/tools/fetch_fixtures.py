@@ -42,6 +42,20 @@ INTERESTING = [
 ]
 MAX_EVENT_PAGES = 12
 
+# Fixtures end up in a public repository: strip organiser names and contact data.
+_CONTACT_RE = re.compile(
+    r"(<b>\s*(?:Telefon|Kontakt|Email-Adresse|Email|Veranstalter)\s*:\s*</b>)(.*?)(?=<br|</div)",
+    re.S | re.I,
+)
+_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_PHONE_RE = re.compile(r"(?<![\w/=.-])(?:\+43|0)\d[\d /-]{5,}\d")
+
+
+def sanitize_html(html: str) -> str:
+    html = _CONTACT_RE.sub(r"\1 [entfernt]", html)
+    html = _EMAIL_RE.sub("kontakt@example.org", html)
+    return _PHONE_RE.sub("0000 000000", html)
+
 
 class LinkCollector(HTMLParser):
     def __init__(self) -> None:
@@ -77,7 +91,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path)
     ap.add_argument("--max-pages", type=int, default=40)
+    ap.add_argument("--urls", nargs="*", help="explicit seed URLs (replaces the default crawl)")
+    ap.add_argument("--follow", help="with --urls: only follow links matching this regex")
     args = ap.parse_args()
+    follow = re.compile(args.follow) if args.follow else None
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -88,7 +105,7 @@ def main() -> int:
 
     with ResilientClient(max_wait_per_request=420) as client:
         base = client.base_url
-        for s in SEEDS:
+        for s in args.urls or SEEDS:
             queue.append(urljoin(base, s))
 
         while queue and len(manifest["pages"]) < args.max_pages:
@@ -104,7 +121,7 @@ def main() -> int:
                 continue
 
             name = slug(page.url)
-            (args.out / name).write_bytes(page.content)
+            (args.out / name).write_text(sanitize_html(page.text), encoding="utf-8")
             collector = LinkCollector()
             collector.feed(page.text)
             links = sorted({urljoin(page.url, h).split("#")[0] for h in collector.links})
@@ -124,7 +141,10 @@ def main() -> int:
             for link in links:
                 if urlparse(link).netloc != urlparse(base).netloc or link in seen:
                     continue
-                if not any(p.search(link) for p in INTERESTING):
+                if args.urls:
+                    if not (follow and follow.search(link)):
+                        continue
+                elif not any(p.search(link) for p in INTERESTING):
                     continue
                 if "/veranstaltung/" in link:
                     if event_pages >= MAX_EVENT_PAGES:
