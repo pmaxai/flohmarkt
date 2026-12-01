@@ -133,7 +133,12 @@ struct CalendarScreen: View {
             }
         }
         var result = byDay.keys.sorted().map { day in
-            DaySection(id: day, title: Day.sectionTitle(for: day, today: today), markets: byDay[day] ?? [])
+            // Markets starting that day first (by start time), then ones that started earlier.
+            let markets = (byDay[day] ?? []).sorted {
+                ($0.startDate < day ? 1 : 0, $0.startTime ?? "99", $0.title)
+                    < ($1.startDate < day ? 1 : 0, $1.startTime ?? "99", $1.title)
+            }
+            return DaySection(id: day, title: Day.sectionTitle(for: day, today: today), markets: markets)
         }
         if !ongoing.isEmpty {
             result.append(DaySection(id: "ongoing", title: "Dauerflohmärkte & längere Märkte", markets: ongoing))

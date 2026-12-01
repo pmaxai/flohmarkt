@@ -24,13 +24,12 @@ struct MarketRow: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                HStack(spacing: 10) {
+                HStack(spacing: 12) {
                     if let time = market.timeText {
-                        Label(time, systemImage: "clock")
-                            .lineLimit(1)
+                        IconText(icon: "clock", text: time)
                     }
                     if let distance {
-                        Label(DistanceFormat.string(distance), systemImage: "location.fill")
+                        IconText(icon: "location.fill", text: DistanceFormat.string(distance))
                             .fixedSize()
                     }
                 }
@@ -45,5 +44,20 @@ struct MarketRow: View {
             }
         }
         .padding(.vertical, 2)
+    }
+}
+
+/// Compact icon + text (List rows would otherwise align Label icons in a wide column).
+private struct IconText: View {
+    let icon: String
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon)
+                .imageScale(.small)
+            Text(text)
+                .lineLimit(1)
+        }
     }
 }

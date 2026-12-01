@@ -50,7 +50,9 @@ struct FavoritesScreen: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 MarketRow(market: entry.next!, showsDate: true)
                                 if entry.upcomingCount > 1 {
-                                    Text("+ \(entry.upcomingCount - 1) weitere Termine")
+                                    Text(entry.upcomingCount == 2
+                                        ? "+ 1 weiterer Termin"
+                                        : "+ \(entry.upcomingCount - 1) weitere Termine")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                         .padding(.leading, 48)
