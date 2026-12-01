@@ -54,10 +54,10 @@ certificates or provisioning profiles live in this repo). One-time setup:
    Connect API → Team Keys → *Generate API Key* with access **Admin**. Download
    the `.p8` file (possible only once) and note the *Key ID* and *Issuer ID*.
 2. **Bundle ID** — developer.apple.com → Certificates, Identifiers & Profiles →
-   Identifiers → *+* → App IDs → App → explicit Bundle ID `com.pmaxai.flohmarkt`.
+   Identifiers → *+* → App IDs → App → explicit Bundle ID `com.antalyse.flohmarkt`.
 3. **App record** — App Store Connect → Apps → *+* → New App: platform iOS,
-   primary language German, bundle ID `com.pmaxai.flohmarkt`, any unique name
-   and SKU.
+   primary language German, bundle ID `com.antalyse.flohmarkt`
+   (current record: name *Flohmarkt Österreich*, SKU `flohmarkt-ios`).
 4. **Repository secrets** — GitHub → Settings → Secrets and variables → Actions:
 
    | Secret | Value |
