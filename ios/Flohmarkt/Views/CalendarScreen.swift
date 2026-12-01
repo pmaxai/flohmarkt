@@ -5,6 +5,7 @@ struct CalendarScreen: View {
     @AppStorage("filter.state") private var stateFilter = ""
     @AppStorage("filter.category") private var categoryFilter = ""
     @State private var searchText = ""
+    @State private var path = NavigationPath()
 
     private struct DaySection: Identifiable {
         let id: String
@@ -13,7 +14,7 @@ struct CalendarScreen: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             content
                 .navigationTitle("Flohmärkte")
                 .searchable(text: $searchText, prompt: "Name, Ort oder PLZ")
@@ -22,6 +23,14 @@ struct CalendarScreen: View {
                 }
                 .refreshable { await store.refresh() }
                 .navigationDestination(for: Market.self) { MarketDetailView(market: $0) }
+                #if DEBUG
+                .task(id: store.markets.count) {
+                    if DemoSupport.openFirstMarket, path.isEmpty,
+                       let market = DemoSupport.showcaseMarket(in: store) {
+                        path.append(market)
+                    }
+                }
+                #endif
         }
     }
 

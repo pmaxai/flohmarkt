@@ -22,7 +22,7 @@ flohmarkt.at ──(GitHub Action, 4× a day, retries through outages)──► 
 | `scraper/` | Python package that reads flohmarkt.at's calendar search (next 120 days), geocodes addresses with OpenStreetMap Nominatim and writes `events.json`. Every request retries for up to 10 minutes; if the site stays down, the published data is left untouched. |
 | `ios/` | SwiftUI app (iOS 17+): calendar, map of today's markets near you, favourites. |
 | `docs/data-format.md` | The dataset format. |
-| `.github/workflows/` | Scraper CI, the scheduled *Update dataset* job, iOS CI, the TestFlight upload, and small maintenance helpers. |
+| `.github/workflows/` | Scraper CI, the scheduled *Update dataset* job, iOS CI, the TestFlight upload, simulator screenshots, and the fixture fetcher used to develop the parser. |
 
 Dataset: <https://raw.githubusercontent.com/pmaxai/flohmarkt/data/events.json>
 
