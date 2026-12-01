@@ -1,0 +1,1562 @@
+ <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Language" content="de">
+	<meta http-equiv="Expires" content="0">
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<META NAME="description" CONTENT="Flohmarktkalender">
+    <META NAME="KEYWORDS" CONTENT="Flohmarkt kalender">
+	 <META NAME="robots" CONTENT="noindex,nofollow">
+	<link rel=stylesheet type="text/css" href="../css/style.css">
+	<title>Flohmarkt-Kalender</title>
+	
+
+<style type="text/css">
+#suchleiste {
+height:30px;
+background-color:#EEF3F9;
+/*background-color:#F4F7FB;*/
+width:100%;
+}
+
+#suchleiste form {
+margin:1px 0 0 0;
+color:#b4b4b4;
+float:left;
+display:inline;
+font-weight:bold;
+white-space:nowrap;
+background-color:#EEF3F9;
+}
+
+#suchleiste select {
+font-size:13px;
+color:#5a5a5a;
+}
+
+#suchleiste input{
+font-size:13px;
+color:#5a5a5a;
+}
+
+#header
+{
+width:995px;
+height:43px;
+background-color:#FFF;
+margin:0 0 0 0;
+}
+
+.infoboxOben {
+width:100%;border:1px solid #CBDDED;background-color:#FFFFFF;padding:3px;margin:0 0 10px 0;
+}
+.infoboxOben2 {
+font-size:8pt;background-color:#F4F7FB;padding:3px;
+}
+.text_bold {color:black;font-weight:bold;}
+b {color:#6c6c6c;}
+</style>
+<script src="js/functions.js" type="text/javascript"></script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1759271606493152"
+     crossorigin="anonymous"></script>
+</head>
+
+<body onload="show_icons()">
+
+<div id="header">
+<a href="../" name="Flohmarkt">
+    <img class="logo" src="../pics/logo/logo_neu.jpg" alt="Kleinanzeigen"></a>
+<h1>Flohmarktkalender</h1>
+<p>
+Flohmarkttermine &ouml;sterreichweit: Floh- & Trödelmärkte, Antikmärte, Kinderflohmärkte, Pfarrflohmärkte,...
+</p>
+</div>
+<!-- google_ad_section_start(weight=ignore) -->
+
+<div id="navleiste" style="letter-spacing:0.2px;">
+<div style="padding:7px 0 0 150px;"><a  href="../">Online-Flohmarkt</a>&nbsp;&middot;&nbsp; <a  href="../termine/">Flohmarktkalender</a> &nbsp;&middot;&nbsp; <a href="../oesterreich/">Regionen</a> &nbsp;&middot;&nbsp; <a href="../mitfahrgelegenheit/">Mitfahr-Börse</a> &nbsp;&middot;&nbsp; <a href="../inserieren.php">Inserieren</a> 
+</div></div>
+
+<div style="padding:2px;font-size:11px;width:970px;margin:20px 0 0 20px;font-weight:bold;">
+<a href="../">Startseite</a>&nbsp;&middot;&nbsp;<a href="../termine">Terminsuche</a>&nbsp;&middot;&nbsp;<a href="../termine/termineintrag.php">Termin eintragen</a>
+</div>
+<div style="width:970px;margin:2px 0 0 20px;border:1px solid #CBDDED;padding:3px;">
+<div id="suchleiste">
+
+<form method="get" action="suche.php" name="formular_suche">
+
+&nbsp;<select size="1" name="kat">
+<option value="" selected>alle Veranstaltungskategorien</option>
+<option value="1" >Flohmarkt</option>
+<option value="2" >Benefiz- Vereins- & Pfarrflohmarkt</option>
+<option value="3" >Kinderflohmarkt & Kindersachen-Börse</option>
+<option value="4" >Hausflohmarkt & Wohnungsflohmarkt</option>
+<option value="5" >Sammlerbörse</option>
+<option value="6" >Oldtimerveranstaltung</option>
+<option value="7" >Kunst & Antiquitätenmesse</option>
+<option value="8" >Auktionen</option>
+<option value="9" >Ausstellung</option>
+</select>
+<select size="1" name="bundesland">
+<option value="" selected>ganz Österreich</option>
+<option value="wien">Wien</option>
+<option value="burgenland">Burgenland</option>
+<option value="niederoesterreich">Niederösterreich</option>
+<option value="oberoesterreich">Oberösterreich</option>
+<option value="salzburg">Salzburg</option>
+<option value="steiermark">Steiermark</option>
+<option value="kaernten">Kärnten</option>
+<option value="tirol">Tirol</option>
+<option value="vorarlberg">Vorarlberg</option>
+</select>&nbsp;&nbsp;
+PLZ:<input type="text" name="plz" size="5" value="">
+
+<select size="1" name="zeitraum" class="font">
+<option value="2026-12-01_bis_2026-12-08">nächsten 7 Tage</option>
+<option value="2026-12-01_bis_2026-12-31">nächsten 30 Tage</option>
+<option value="2026-12-01_bis_2027-03-01">nächsten 90 Tage</option>
+<option value="2026-12-01_bis_2026-12-31">bis Ende 2026</option>
+<option value="2026-12-01_bis_2027-12-31">bis Ende 2027</option>
+<option value="2026-01-01_bis_2026-01-31">2026: Jänner</option>
+<option value="2026-02-01_bis_2026-02-28">2026: Februar</option>
+<option value="2026-03-01_bis_2026-03-31">2026: März</option>
+<option value="2026-04-01_bis_2026-04-30">2026: April</option>
+<option value="2026-05-01_bis_2026-05-31">2026: Mai</option>
+<option value="2026-06-01_bis_2026-06-30">2026: Juni</option>
+<option value="2026-07-01_bis_2026-07-31">2026: Juli</option>
+<option value="2026-08-01_bis_2026-08-31">2026: August</option>
+<option value="2026-09-01_bis_2026-09-30">2026: September</option>
+<option value="2026-10-01_bis_2026-10-31">2026: Oktober</option>
+<option value="2026-11-01_bis_2026-11-30">2026: November</option>
+<option value="2026-12-01_bis_2026-12-31">2026: Dezember</option>
+<option value="?">-----------------------------</option>
+<option value="2027-01-01_bis_2027-01-31">2027: Jänner</option>
+<option value="2027-02-01_bis_2027-02-28">2027: Februar</option>
+<option value="2027-03-01_bis_2027-03-31">2027: März</option>
+</select>&nbsp;&nbsp;
+Suchbegriff:<input type="text" name="q" size="14" value="">	
+<input type="submit" value="Suche" style="background:url('../pics/css/button_orange.gif') left top repeat-x;color:white;font-weight:bold;border:1px solid #EA9D32;">
+<input type="hidden" name="sammelgebiet" value="">
+<input type="hidden" name="regional" value="">
+<input type="hidden" name="turnus" value="">
+
+</form>
+
+
+</div>
+
+
+
+<!---Werbeflaeche--->
+<!---Werbefläche Ende--->
+
+				  			
+	 
+	
+<br>
+		
+	
+ 
+		  
+<br>
+<div style="float:right;width:300px;font-weight:bold;font-size:11px;font-weight:bold;">
+<span id="open_links" style="display:none;"><a href="Javascript:Allezeigen();">Alle Infos einblenden</a><b> | </b>
+<a href="Javascript:Allezu();">Alle Infos ausblenden</a></span>
+</div><br>
+
+
+		 
+		<!---Anzeige der Suchergebnisse 9FAECC   --->
+		   <table border="0" cellspacing="4" cellpadding="2" width="100%" name="tab_anzeige">
+         		  
+				  <tr style="background:url('../pics/css/bg_verlauf_25.gif') left top repeat-x;">
+         		  <td align="center" width="11.5%" class="text_bold">Datum</td>
+				    <td align="center" width="12.5%" class="text_bold">Uhrzeit</td>	
+					 <td align="center" width="30%" class="text_bold">Art der Veranstaltung</td>
+         		  <td align="center" width="3%" class="text_bold">PLZ</td>
+         		  <td align="center" width="16%" class="text_bold">Ort</td>
+				   <td align="center" width="27%" class="text_bold">Adresse</td>
+         		 
+				 
+					
+         		  </tr>
+				  
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>So 21.02.2027				  </td>				  
+				  <td>7-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_1_icon" style="display:none;"><a href="Javascript:Infozeigen('1');">
+                  WINTER FLOHMARKT TULLN ROSENARCADE IN DER TIEFGARAGE <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_1_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">3430</td>
+         		  <td style="font-weight:bold;">Tulln&nbsp;</td>
+				   <td>Hauptplatz 12 - 14 Tiefgarage&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in1fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in1foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>So 21.02.2027				  </td>				  
+				  <td>08-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_2_icon" style="display:none;"><a href="Javascript:Infozeigen('2');">
+                  Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_2_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">5400</td>
+         		  <td style="font-weight:bold;">Hallein&nbsp;</td>
+				   <td>Kletzlgutweg 3&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in2fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in2foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>So 21.02.2027				  </td>				  
+				  <td>5-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_3_icon" style="display:none;"><a href="Javascript:Infozeigen('3');">
+                  WINTER – Allwetter – FLOHMARKT / Stadion Center <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_3_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('3')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1020</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>02., Stadioncenter, Olympiaplatz 2&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in3fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in3foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/winter-allwetter-flohmarkt-stadion-center-wien-02-stadioncenter-olympiaplatz-2.jpg','800','500');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/winter-allwetter-flohmarkt-stadion-center-wien-02-stadioncenter-olympiaplatz-2.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>So 21.02 bis<br>Mo 22.02.2027				  </td>				  
+				  <td>SA 09-17<br>SO 09-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_4_icon" style="display:none;"><a href="Javascript:Infozeigen('4');">
+                  Offenhausener Riesenflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_4_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4625</td>
+         		  <td style="font-weight:bold;">Offenhausen&nbsp;</td>
+				   <td>Sägewerk, Herrenstraße 4&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in4fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in4foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Fr 26.02 bis<br>Sa 27.02.2027				  </td>				  
+				  <td>FR 12-19<br>SA 09-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_5_icon" style="display:none;"><a href="Javascript:Infozeigen('5');">
+                  Vintage Wonderland Gablitz <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_5_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">3003</td>
+         		  <td style="font-weight:bold;">Gablitz&nbsp;</td>
+				   <td>Friedrich Lintner Platz&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in5fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in5foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Fr 26.02 bis<br>Sa 27.02.2027				  </td>				  
+				  <td>FR 14-17<br>Sa 9-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_6_icon" style="display:none;"><a href="Javascript:Infozeigen('6');">
+                  Kommen Kaufen Helfen - GROSSER FLOHMARKT <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_6_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4844</td>
+         		  <td style="font-weight:bold;">Regau&nbsp;</td>
+				   <td>Schörflingerstraße 14&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in6fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in6foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Sa 27.02.2027				  </td>				  
+				  <td>06-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_7_icon" style="display:none;"><a href="Javascript:Infozeigen('7');">
+                  Andy&#x91;s Flohmarkt am Emling Rübenplatz  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_7_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4072</td>
+         		  <td style="font-weight:bold;">Emling 4072 Alkoven&nbsp;</td>
+				   <td>Emling Rübenplatz Zwischen Eferding und Alkoven Neben der B129&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in7fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in7foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Sa 27.02 bis<br>So 28.02.2027				  </td>				  
+				  <td>SA 7-14<br>SO 7-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_8_icon" style="display:none;"><a href="Javascript:Infozeigen('8');">
+                  Hallenflohmarkt Brünnerstrasse  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_8_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2201</td>
+         		  <td style="font-weight:bold;">Seyring&nbsp;</td>
+				   <td>Alfred Fröhlich Str 3&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in8fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in8foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>4-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_9_icon" style="display:none;"><a href="Javascript:Infozeigen('9');">
+                  MUCKIS MEGA FLOHMARKT HAID CENTER ÜBERDACHT <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_9_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('9')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4053</td>
+         		  <td style="font-weight:bold;">Ansfelden&nbsp;</td>
+				   <td>Ikeaplatz 4&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in9fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in9foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-muckis-mega-flohmarkt-haid-center-ueberdacht-ansfelden-ikeaplatz-4jpeg','1600','1213');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-muckis-mega-flohmarkt-haid-center-ueberdacht-ansfelden-ikeaplatz-4jpeg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>7-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_10_icon" style="display:none;"><a href="Javascript:Infozeigen('10');">
+                  Floh / Trödelmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_10_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">5071</td>
+         		  <td style="font-weight:bold;">Wals / Siezenheim&nbsp;</td>
+				   <td>Bei Schönwetter Kleßheim Mielestraße 1 / bei Schlechtwetter - überdacht! - Transgourmet Gewerbehofstraße 5&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in10fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in10foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_11_icon" style="display:none;"><a href="Javascript:Infozeigen('11');">
+                  Flohmarkt St. Pölten Süd <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_11_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">3100</td>
+         		  <td style="font-weight:bold;">St. Pölten&nbsp;</td>
+				   <td>Mariazeller Str. 254, Möbelix Parkplatz&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in11fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in11foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>7-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_12_icon" style="display:none;"><a href="Javascript:Infozeigen('12');">
+                  WINTER FLOHMARKT TULLN ROSENARCADE IN DER TIEFGARAGE <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_12_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">3430</td>
+         		  <td style="font-weight:bold;">Tulln&nbsp;</td>
+				   <td>Hauptplatz 12 - 14 Tiefgarage&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in12fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in12foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>11-14 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_13_icon" style="display:none;"><a href="Javascript:Infozeigen('13');">
+                  Riesen Kinderflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_13_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('13')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1210</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Vhs Floridsdorf, Angerer Str. 14&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in13fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in13foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-riesen-kinderflohmarkt-wien-vhs-floridsdorf-angerer-str-14.jpg','2000','1410');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-riesen-kinderflohmarkt-wien-vhs-floridsdorf-angerer-str-14.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>16-19 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_14_icon" style="display:none;"><a href="Javascript:Infozeigen('14');">
+                  Mädelszeit: Damenflohmarkt & Kreativ Markt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_14_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('14')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1210</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Vhs Floridsdorf, Angerer Str. 14&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in14fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in14foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-riesen-kinderflohmarkt-wien-vhs-floridsdorf-angerer-str-14.jpg','2000','1410');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-riesen-kinderflohmarkt-wien-vhs-floridsdorf-angerer-str-14.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>6-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_15_icon" style="display:none;"><a href="Javascript:Infozeigen('15');">
+                  MACHTRENKER ANTIK- & RARITÄTENFLOHMARKT <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_15_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4614</td>
+         		  <td style="font-weight:bold;">Marchtrenk&nbsp;</td>
+				   <td>Goethestr. 7 FULL HAUS&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in15fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in15foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>So 28.02.2027				  </td>				  
+				  <td>5-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_16_icon" style="display:none;"><a href="Javascript:Infozeigen('16');">
+                  WINTER – Allwetter – FLOHMARKT / Stadion Center <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_16_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('16')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1020</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>02., Stadioncenter, Olympiaplatz 2&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in16fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in16foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/winter-allwetter-flohmarkt-stadion-center-wien-02-stadioncenter-olympiaplatz-2.jpg','800','500');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/winter-allwetter-flohmarkt-stadion-center-wien-02-stadioncenter-olympiaplatz-2.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Fr 05.03 bis<br>So 07.03.2027				  </td>				  
+				  <td>FR 13-18<br>SA 8-16<br>SO 8-16 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_17_icon" style="display:none;"><a href="Javascript:Infozeigen('17');">
+                  Flohmarkt Sägemühle <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_17_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2851</td>
+         		  <td style="font-weight:bold;">Krumbach&nbsp;</td>
+				   <td>Sägemühle 2 ( Ehem. Lagerhaus )&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in17fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in17foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Fr 05.03 bis<br>Sa 06.03.2027				  </td>				  
+				  <td>FR 12-19<br>SA 09-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_18_icon" style="display:none;"><a href="Javascript:Infozeigen('18');">
+                  Vintage Wonderland Gablitz <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_18_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">3003</td>
+         		  <td style="font-weight:bold;">Gablitz&nbsp;</td>
+				   <td>Friedrich Lintner Platz&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in18fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in18foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Fr 05.03 bis<br>Sa 06.03.2027				  </td>				  
+				  <td>FR 14-18<br>Sa 9-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_19_icon" style="display:none;"><a href="Javascript:Infozeigen('19');">
+                  Kommen Kaufen Helfen - GROSSER FLOHMARKT <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_19_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4844</td>
+         		  <td style="font-weight:bold;">Regau&nbsp;</td>
+				   <td>Schörflingerstraße 14&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in19fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in19foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Sa 06.03 bis<br>So 07.03.2027				  </td>				  
+				  <td>SA 10-20<br>SP 10-18 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_20_icon" style="display:none;"><a href="Javascript:Infozeigen('20');">
+                  Vinyl & Music Festival <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_20_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1160</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Ottakringer Brauerei, 1160 WIen&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in20fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in20foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Sa 06.03.2027				  </td>				  
+				  <td>06-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_21_icon" style="display:none;"><a href="Javascript:Infozeigen('21');">
+                  Andy&#x91;s Flohmarkt am Emling Rübenplatz  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_21_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4072</td>
+         		  <td style="font-weight:bold;">Emling 4072 Alkoven&nbsp;</td>
+				   <td>Emling Rübenplatz Zwischen Eferding und Alkoven Neben der B129&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in21fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in21foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Sa 06.03 bis<br>So 07.03.2027				  </td>				  
+				  <td>SA 7-14<br>SO 7-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_22_icon" style="display:none;"><a href="Javascript:Infozeigen('22');">
+                  Hallenflohmarkt Brünnerstrasse  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_22_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2201</td>
+         		  <td style="font-weight:bold;">Seyring&nbsp;</td>
+				   <td>Alfred Fröhlich Str 3&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in22fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in22foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Sa 06.03.2027				  </td>				  
+				  <td>6:30-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_23_icon" style="display:none;"><a href="Javascript:Infozeigen('23');">
+                  Kellerflohmarkt der Pfarre Rannersdorf  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_23_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2320</td>
+         		  <td style="font-weight:bold;">Rannersdorf&nbsp;</td>
+				   <td>Brauhausstraße 23&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in23fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in23foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Sa 06.03.2027				  </td>				  
+				  <td>14-17 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_24_icon" style="display:none;"><a href="Javascript:Infozeigen('24');">
+                  Flohmarkt der Pfarre Payerbach <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_24_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2650</td>
+         		  <td style="font-weight:bold;">Payerbach&nbsp;</td>
+				   <td>Karl Feldbacher Straße 2&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in24fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in24foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Sa 06.03.2027				  </td>				  
+				  <td>8-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_25_icon" style="display:none;"><a href="Javascript:Infozeigen('25');">
+                  Kinder- und Babyflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_25_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">8082</td>
+         		  <td style="font-weight:bold;">Kirchbach - Zerlach&nbsp;</td>
+				   <td>VS Turnsaal&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in25fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in25foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  </table>
+				  
+
+
+
+				  
+                  <div id="in1fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=andreas+polt">Andreas Polt</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Einfahrt für Aussteller ab 5.30<br><br>Einfahrt über den Kreisverkehr Jahnstrasse, Franz-Josefstrasse,<br><br>Auto am Stand gratis<br><br>Standgebühr: pro Laufmeter Euro 9,-<br><br>Gastronomie vorhanden<br><br>Info und Anmeldung: 0676/3570150<br><br>oder Email: andreas.polt2016@gmail.com<br><br>
+				
+		
+				<b>Telefon:</b> 0043676/3570150<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:andreas.polt2016@gmail.com">andreas.polt2016@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in2fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=brandst%C3%A4tter+hermann">Brandstätter Hermann</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					der Flohmarkt findet bei jedem Wetter statt, da Tiefgarage vorhanden.<br><br>Standmiete beträgt Euro 30 das sind zwei Parkflächen und das Auto kann am Stand stehen bleiben<br><br>Für das leibliche Wohl ist gesorgt<br><br>
+				
+		
+				<b>Telefon:</b> 06645417047<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.brandys.biz" target="_new" rel="nofollow">http://www.brandys.biz</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@brandys.biz">info@brandys.biz</a><br><br>
+		
+</div>
+                  
+                  <div id="in3fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=mag.+helga+kielmayer">Mag. Helga Kielmayer</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					WINTER – Allwetter – FLOHMARKT / Stadion Center<br>1020 Wien, Olympiaplatz 2<br><br>Barrierefrei!<br>Sonn- u. Feiertag:  05.00-13.00 Uhr  <br><br>Einfahrt für Aussteller und Besucher mit PKW: 1020 Wien, Marathonweg 7<br>Besucher können mit der U2 kommen – Station „Stadion“.<br><br>INFOS<br><br>Keine Reservierung<br>Aussteller können ab 05.00  Uhr kommen, Besucher ab 5.30 Uhr<br>Günstige Standgebühr<br>2 Parkplätze = 1 Standplatz – Auto am Standplatz<br>WC-Anlagen im Center<br>Imbissstand vorhanden (Hausgemachte Leckereien)<br>Genügend Kundenparkplätze vorhanden!<br>Sehr hohe Kundenfrequenz<br>Zusätzlich zum normalen Flohmarkt gibt es jeden 1. Sonntag/Monat den KINDERFLOHMARKT!<br><br>Dies ist Wiens bester Winterflohmarkt – reges Treiben, gute Umsätze sind hier garantiert! Beliebt ist er auch wegen der Wetterunabhängigkeit – man ist vor Kälte/Regen/Schnee geschützt – als auch wegen des guten Warenangebotes. Sie werden zufrieden sein!<br><br>Ihre Ansprechpartnerin:<br>Mag. Helga Kielmayer<br>0699/130 339 39<br>info@riesen-flohmarkt.at<br> <br><br><br>
+				
+		
+				<b>Telefon:</b> 069913033939<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.riesen-flohmarkt.at/" target="_new" rel="nofollow">http://www.riesen-flohmarkt.at/</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@riesen-flohmarkt.at">info@riesen-flohmarkt.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in4fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=sc+offenhausen">SC Offenhausen</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Traditioneller Riesenflohmarkt des SC Offenhausen!<br><br>Achtung - keine externen Aussteller möglich<br><br>
+				
+		
+				<b>Telefon:</b> 00436609058930<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:jandanielstoeger@gmail.com">jandanielstoeger@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in5fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=lehner+sebastian">Lehner Sebastian</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Vintage Wonderland – Dein Hallenflohmarkt in Gablitz!<br><br>Entdecke wöchentlich neue Vintage-Schätze, Gebrauchtwaren und besondere Einzelstücke – von Deko über Möbel bis hin zu echten Raritäten. Stöbern, finden, verlieben!<br><br><br>
+				
+		
+				<b>Telefon:</b> 06601711172<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://vintage-wonderland.at" target="_new" rel="nofollow">http://vintage-wonderland.at</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/people/Vintage-Wonderland-Gablitz/61581261863464/#" target="_new" rel="nofollow">https://www.facebook.com/people/Vintage-Wonderland-Gablitz/61581261863464/#</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:office@pack-mas.at">office@pack-mas.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in6fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=tr%C3%B6dler+abraham">Trödler Abraham</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Großer Flohmarkt in 4844 Regau Schörflingerstraße 14 beim Trödler Abraham.<br>Bei uns finden Sie von der Waschmaschine bis zu hochwertigen Antiquitäten alles zum Bestpreis. Durch unsere täglichen Entrümpelungen ist ständig für Nachschub gesorgt.<br>Jeden Freitag    14:00 - 17:00 Uhr<br>Jeden Samstag  09:00 - 12:00 Uhr<br>Tel.: 0664 1314796<br>Mail: antikstube@yahoo.de<br><br>
+				
+		
+				<b>Telefon:</b> 0664 12314796<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:antikstube@yahoo.de">antikstube@yahoo.de</a><br><br>
+		
+</div>
+                  
+                  <div id="in7fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=andreas+frey+">Andreas Frey </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Jeden Samstag nur bei Schönwetter von 06:00-12:00 Uhr<br><br>Asphaltierte Fläche!<br><br>Anmeldung braucht man sich nicht einfach hinfahren. <br><br>Müll soll bitte wieder mitgenommen werden. <br><br>Auto oder Hänger bleibt hinter dem Tisch stehen. <br><br>3m Tisch 12€ (Tische sind selbst mitzunehmen)<br><br>WC vorhanden <br><br>Jeder ist erwünscht!<br><br>Für Speis und Trank ist gesorgt!<br><br>Freue mich auf jeden Besucher und Aussteller. <br><br>Telefonnummer: +43 681/ 20659402<br><br>
+				
+		
+				<b>Telefon:</b> +43 681/ 20659402<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:andreas.frey@gmx.at">andreas.frey@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in8fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=linde+">Linde </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Beheitzte Halle, saubere WC Anlage, kleine Kantine <br><br>Standpreis pro Tag 28 Euro, Wochenende 50 Euro, 5 Wochen buchen und nur 4 bezahlen 200 Euro, die Ware kann abgedeckt stehen bleiben<br><br>
+				
+		
+				<b>Telefon:</b> +436763829939<br><br>
+	    		
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/p/Hallenflohmarkt-Br%C3%BCnnerstrasse-100057288946528/" target="_new" rel="nofollow">https://www.facebook.com/p/Hallenflohmarkt-Br%C3%BCnnerstrasse-100057288946528/</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:sieglinde.kasper@outlook.com">sieglinde.kasper@outlook.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in9fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=muckenhuber+">Muckenhuber </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Beschreibung:<br><br>MUCKIS-MEGA-FLOHMARKT HAID ANSFELDEN<br><br>Größte Verkaufsfläche in Oberösterreich auf 3 Ebenen:<br><br>Freigelände bis zu 400 Plätze!<br><br>Bei Schlechtwetter und in den Wintermonaten bis zu 120 Plätze in der überdachten PARKGARAGE!<br><br>Jeden Sonntag und Feiertag von 4-12 Uhr ganzjährig (Jänner bis Dezember)!<br><br>Flohmarkt-Antikmarkt-Trödelmarkt-Schnäppchenmarkt-Genussmarkt /><br><br>STANDMIETE PRO LAUFMETER 6.-<br><br>Telefon: 0664/3080050<br><br>Homepage: http://www.muckis-mega-flohmarkt.at<br><br>Email-Adresse: peter.muckenhuber@aon.a<br><br>Telefon: 0664/3080050<br><br>Homepage:  http://www.muckis-mega-Flohmarkt.at<br><br>Email-Adresse:  Peter.muckenhuber@aon.at<br><br>
+				
+		
+				<b>Telefon:</b> 0664/3080050<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.muckis-mega-Flohmarkt.at" target="_new" rel="nofollow">http://www.muckis-mega-Flohmarkt.at</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:Peter.muckenhuber@aon.at">Peter.muckenhuber@aon.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in10fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=buchroither">buchroither</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Floh/Trödelmarkt - bei Schlechtwetter - auf den benachbarten ÜBERDACHTEN Transgourmet- Parkplatz! Gewerbehofstrasse 5<br><br>JEDEN Sonntag Flohmarkt Kleßheim vis a vis vom Transgourmet. Tolle Atmosphäre - Hausrat, Trödel und auch viele Antikwaren - Urlaubsgeld leicht verdient. <br><br>Keine Anmeldung erforderlich und immer Platz für Jeden, da das Gelände immer erweitert werden kann. Einfach ab 5 Uhr hinkommen und aufbauen. Info 0664 1605511<br><br>Ab sofort nur 28 Euro Standgebühr (inkl. Auto am Stand 4m, bus oder anhänger +10 euro)<br><br>
+				
+		
+				<b>Telefon:</b> 06641605511<br><br>
+	    		
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/heinz.buchheinz/" target="_new" rel="nofollow">https://www.facebook.com/heinz.buchheinz/</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:Heinz.Buchroither@hotmail.com">Heinz.Buchroither@hotmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in11fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=ali+ibili">Ali Ibili</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Teilnahmebedingungen und Marktordnung<br><br>Private und gewerbliche Verkäufer sind unter Einhaltung der geltenden Marktordnung willkommen.<br>Gewerbliche Verkäufer müssen ihren Gewerbeschein im Original mitführen.<br>Alle Marktteilnehmer müssen einen amtlichen Lichtbildausweis mitführen.<br>Die Standplätze sind sauber zu halten und nach Marktende vollständig gereinigt zu hinterlassen. Das Abladen und Zurücklassen von Müll ist ausdrücklich verboten.<br>Die Anweisungen der Marktaufsicht sind einzuhalten. Die Zufahrts-, Verkehrs- und Fußwege müssen freigehalten werden.<br>Es gelten die behördliche Flohmarktverordnung der Stadt St. Pölten sowie die Marktordnung des Veranstalters.<br><br>Reservierungsanzahlung von 5 Euro<br><br>BEI tatsächlicher Inanspruchnahme des reservierten Standplatzes werden die bereits bezahlten 5 € vollständig auf die reguläre Standgebühr angerechnet.<br>Bei Nichterscheinen des Verkäufers wird die Reservierungsanzahlung von 5 €R nicht zurückerstattet.<br>Die Reservierungsanzahlung stellt keine zusätzliche Gebühr dar. Die oben angeführten Standpreise bleiben unverändert.<br>Die Standplätze werden durch die Marktaufsicht vor Ort zugewiesen. Ein Anspruch auf einen bestimmten Standplatz besteht nicht.<br><br>Erlaubte Waren<br>WICHTIG: KEINE NEUWARE – AUSSCHLIESSLICH GEBRAUCHTE FLOHMARKTWAREN!<br>Gemäß der behördlichen Flohmarktverordnung dürfen ausschließlich gebrauchte Waren bzw. typische Flohmarktwaren angeboten werden, insbesondere:<br>Möbel, Einrichtungsgegenstände, Bilder, Textilien, Haus- und Elektronikgeräte, Küchengegenstände, Schmuck, Bücher, Lederwaren, Kunstgegenstände, Antiquitäten, funktionsunfähige historische Waffen, Uhren, Bild- und Tonträger, Haushaltswaren und Gebrauchsgegenstände, Münzen, Briefmarken, Sportgeräte, Medaillons, Spielzeug, Werkzeug und sonstige Altwaren kleineren Ausmaßes.<br><br>Verbotene Waren und Tätigkeiten<br>Gemäß der behördlichen Marktverordnung sind folgende Waren und Tätigkeiten nicht zugelassen:<br>•	Nahrungs- und Genussmittel<br>•	Getränke und Alkohol<br>•	Waffen und Munition jeglicher Art (ausgenommen die gemäß § 3 zugelassenen funktionsunfähigen historischen Waffen)<br>•	Gegenstände militärischer Kampfausrüstung<br>•	NS-Gegenstände<br>•	Tiere<br>•	Feuerwerkskörper<br>•	Arzneimittel<br>•	Schriften, Filme, Bilder, Dias und Druckwerke, die gegen die Sittlichkeit verstoßen<br>•	Spielapparate und Glücksspiel<br>•	Bettfedern<br>•	Tabakwaren<br>•	Gefälschte Produkte (Produktpiraterie)<br>•	Dienstleistungen<br>•	Kosmetikartikel<br>•	Obstbäume und Sträucher sowie Reben<br><br>Kontakt und Standplatzreservierung<br>FLOHMARKT SÜD – ST. PÖLTEN<br>Telefon: 0664 99491279<br>E-Mail: flohmarktsued@gmail.com<br>________________________________________<br><br><br>
+				
+		
+				<b>Telefon:</b> 0664 99491279<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:flohmarktsued@gmail.com">flohmarktsued@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in12fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=andreas+polt">Andreas Polt</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Einfahrt für Aussteller ab 5.30<br><br>Einfahrt über den Kreisverkehr Jahnstrasse, Franz-Josefstrasse,<br><br>Auto am Stand gratis<br><br>Standgebühr: pro Laufmeter Euro 9,-<br><br>Gastronomie vorhanden<br><br>Info und Anmeldung: 0676/3570150<br><br>oder Email: andreas.polt2016@gmail.com<br><br>
+				
+		
+				<b>Telefon:</b> 0043676/3570150<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:andreas.polt2016@gmail.com">andreas.polt2016@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in13fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=eventhasi+og">Eventhasi OG</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Bei unserem Riesen Kinderflohmarkt findest Du alles fürs Baby bis zum Teenager!<br>Baby–/Kinderbekleidung, Schuhe, Babyausstattung, Schwangerschaftskleidung und alles rund um die Schwangerschaft, Spielzeug, Brettspiele, Kinderbücher, Spielekonsolen und Zubehör, Schulartikel, Kindersportartikel, Dreiräder ...<br>Bei über 200 Indoor-Verkaufsplätzen ist bei jedem Wetter für jede*n ein Schnäppchen dabei!<br><br>• Eintritt frei! Super Stimmung und tolles Miteinander bei Jung und Alt!<br>• Öffentlich leicht erreichbar: Der Bahnhof Floridsdorf ist nur 3 Gehminuten entfernt.<br>• Naschecke: Hier kannst Du Dir eine kleine Verpflegung für zwischendurch kaufen wie kleine Snacks, Getränke und Süßes.<br>• Diskrete Stillecke & WC-Anlagen inklusive Wickelraum.<br>Überwachte Besuchergarderobe & Kinderwagen-Parkplatz<br>• Hier kannst Du Deinen Mantel oder Deine Jacke abgeben, aber auch Deinen Roller oder Einkaufstrolley. Diese „Fahrzeuge“ dürfen, wie auch Kinderwägen, nicht in die Säle hinein.<br>• Gratis Kinderwagen-Parkplatz: In den Sälen der VHS gilt ein Kinderwagenverbot, Du kannst Deinen Wagen aber kostenlos in der überwachten Garderobe abstellen.<br>• Natürlich kannst Du Deine vollen Einkaufstaschen auch in der Garderobe abgeben. Solltest Du so viel einkaufen, dass Du die Taschen nicht mehr tragen kannst, bringe Deine Einkäufe einfach zu Deinem Haken, somit kannst Du wieder befreit auf Schnäppchenjagd gehen.<br><br>• Aktueller Preis: € 1,50 pro Haken/Fahrzeug (Kinderwägen gratis).<br>Für alle, die VERKAUFEN möchten:<br>• Tischpreise: Früh buchen lohnt sich! Frühbucherpreis bei Buchung bis 2 Monate vor dem Flohmarkttermin pro Tisch (ca. 120x60 cm) ab € 18,00.<br>• Komfort: Tische und Sessel haben wir schon für Dich vorbereitet. Du musst nur mehr Deine Ware mitnehmen und aufbauen (barrierefreier Eingang).<br>• Logistik: Ein-/Ausladezone direkt vor dem Haupteingang in der Kramreitergasse.<br>• Viele BesucherInnen!<br><br>
+				
+		
+				<b>Telefon:</b> 0670 4042244<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://riesenflohmarkt.wien/" target="_new" rel="nofollow">https://riesenflohmarkt.wien/</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/riesenkinderflohmarkt" target="_new" rel="nofollow">https://www.facebook.com/riesenkinderflohmarkt</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@riesenflohmarkt.wien">info@riesenflohmarkt.wien</a><br><br>
+		
+</div>
+                  
+                  <div id="in14fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=eventhasi+og">Eventhasi OG</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Mädelszeit - der bunte Lieblingsplatz für alles, was Frau so braucht!<br>Gebrauchtes & Neues:<br><br>Gebrauchtes & Neues: Damenmode z.B. Kleider, Röcke, Hosen, Blusen, Shirts, Pullover,<br>Mäntel, Jacken, Blazer, Abendkleider, Trachten, Schuhe, Stiefel, Accessoires, Hauben,<br>Hüte, Schals, Handschuhe, Schmuck, Uhren, Handmade, Unikate, Taschen, Haar-<br>Accessoires, Sonnen- und Lesebrillen, Parfum, Kosmetik, Handarbeit, Bücher,<br>Sportsachen, Deko, Krimskrams ...<br><br>Highlights für BesucherInnen:<br><br>• Bei ca. 150 Indoor-Verkaufsplätzen ist bei jedem Wetter für jede*n ein Schnäppchen dabei.<br>• Für alle SchnäppchenjägerInnen haben wir eine Umkleidekabine in der Garderobe und mehrere Spiegel im Saal vorbereitet.<br>• Der Eintritt ist frei.<br>• Super Stimmung und tolles Miteinander bei Jung und Alt.<br>• Öffentlich leicht erreichbar: Der Bahnhof Floridsdorf ist nur 3 Gehminuten entfernt.<br>• In unserer Naschecke kannst Du Dir eine kleine Verpflegung für zwischendurch kaufen wie kleine Snacks, Getränke und Süßes.<br>• Überwachte Besuchergarderobe: Hier kannst Du Deinen Mantel oder Deine Jacke abgeben, aber auch Deinen Roller oder Einkaufstrolley, denn diese „Fahrzeuge“ dürfen, wie auch Kinderwägen, nicht in die Säle hinein. Natürlich kannst Du Deine vollen Einkaufstaschen auch in der Garderobe abgeben. Solltest Du so viel einkaufen, dass Du die Taschen nicht mehr tragen kannst, bringe Deine Einkäufe einfach zu Deinem Haken, somit kannst Du wieder befreit auf Schnäppchenjagd gehen. Aktueller Preis pro Haken/Fahrzeug: € 1,50 (Kinderwägen gratis).<br>• Gratis Kinderwagen-Parkplatz in der überwachten Besuchergarderobe aufgrund des Kinderwagenverbots in den Sälen der VHS.<br>• Diskrete Stillecke vorhanden.<br>• WC-Anlagen inklusive Wickelraum.<br><br><br>Für alle, die VERKAUFEN möchten:<br>• Tischpreise: Früh buchen lohnt sich! Frühbucherpreis bei Buchung bis 2 Monate vor dem Flohmarkttermin pro Tisch (ca. 120x60 cm) ab € 22,00.<br>• Ein- und Ausladezone direkt vor dem Haupteingang in der Kramreitergasse.<br>• Tische und Sessel haben wir schon für Dich vorbereitet. Du musst nur mehr Deine Ware mitnehmen und aufbauen (barrierefreier Eingang).<br>• Viele BesucherInnen!<br><br><br>
+				
+		
+				<b>Telefon:</b> 0670 4042244<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://riesenflohmarkt.wien/" target="_new" rel="nofollow">https://riesenflohmarkt.wien/</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/riesenkinderflohmarkt" target="_new" rel="nofollow">https://www.facebook.com/riesenkinderflohmarkt</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@riesenflohmarkt.wien">info@riesenflohmarkt.wien</a><br><br>
+		
+</div>
+                  
+                  <div id="in15fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=management+muckenhuber+">Management Muckenhuber </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					MACHTRENKER ANTIK -& RARITÄTEN FLOHMARKT<br><br>Aufbau  Veranstaltungstag ab 6 Uhr <br><br>Standmiete pro Laufmeter 6.-<br><br>Leihtische gegen Gebühr <br><br>Halle ist  beheizt <br><br>Email-Adresse: peter.muckenhuber@aon.a<br><br>Telefon: 0664/3080050<br><br>Homepage:  http://www.muckis-mega-Flohmarkt.at<br><br>Email-Adresse:  Peter.muckenhuber@aon.at<br><br>
+				
+		
+				<b>Telefon:</b> O664/3080050<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.muckis-mega-flohmarkt.at" target="_new" rel="nofollow">http://www.muckis-mega-flohmarkt.at</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:peter.muckenhuber@aon.at">peter.muckenhuber@aon.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in16fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=mag.+helga+kielmayer">Mag. Helga Kielmayer</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					WINTER – Allwetter – FLOHMARKT / Stadion Center<br>1020 Wien, Olympiaplatz 2<br><br>Barrierefrei!<br>Sonn- u. Feiertag:  05.00-13.00 Uhr  <br><br>Einfahrt für Aussteller und Besucher mit PKW: 1020 Wien, Marathonweg 7<br>Besucher können mit der U2 kommen – Station „Stadion“.<br><br>INFOS<br><br>Keine Reservierung<br>Aussteller können ab 05.00  Uhr kommen, Besucher ab 5.30 Uhr<br>Günstige Standgebühr<br>2 Parkplätze = 1 Standplatz – Auto am Standplatz<br>WC-Anlagen im Center<br>Imbissstand vorhanden (Hausgemachte Leckereien)<br>Genügend Kundenparkplätze vorhanden!<br>Sehr hohe Kundenfrequenz<br>Zusätzlich zum normalen Flohmarkt gibt es jeden 1. Sonntag/Monat den KINDERFLOHMARKT!<br><br>Dies ist Wiens bester Winterflohmarkt – reges Treiben, gute Umsätze sind hier garantiert! Beliebt ist er auch wegen der Wetterunabhängigkeit – man ist vor Kälte/Regen/Schnee geschützt – als auch wegen des guten Warenangebotes. Sie werden zufrieden sein!<br><br>Ihre Ansprechpartnerin:<br>Mag. Helga Kielmayer<br>0699/130 339 39<br>info@riesen-flohmarkt.at<br> <br><br><br>
+				
+		
+				<b>Telefon:</b> 069913033939<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.riesen-flohmarkt.at/" target="_new" rel="nofollow">http://www.riesen-flohmarkt.at/</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@riesen-flohmarkt.at">info@riesen-flohmarkt.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in17fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=k%C3%B6rner">Körner</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Standgebühr: Freitag € 7,-, Samstag € 12,-, Sonntag € 12,-; Wochenendpauschale (Fr+Sa+So) € 28,-<br><br>Freiflächen (tlw. überdacht) vorhanden!<br><br>
+				
+		
+				<b>Telefon:</b> 0664/365-08-72<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:a.szodl@gmx.at">a.szodl@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in18fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=lehner+sebastian">Lehner Sebastian</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Vintage Wonderland – Dein Hallenflohmarkt in Gablitz!<br><br>Entdecke wöchentlich neue Vintage-Schätze, Gebrauchtwaren und besondere Einzelstücke – von Deko über Möbel bis hin zu echten Raritäten. Stöbern, finden, verlieben!<br><br><br>
+				
+		
+				<b>Telefon:</b> 06601711172<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://vintage-wonderland.at" target="_new" rel="nofollow">http://vintage-wonderland.at</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/people/Vintage-Wonderland-Gablitz/61581261863464/#" target="_new" rel="nofollow">https://www.facebook.com/people/Vintage-Wonderland-Gablitz/61581261863464/#</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:office@pack-mas.at">office@pack-mas.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in19fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=tr%C3%B6dler+abraham">Trödler Abraham</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Großer Flohmarkt in 4844 Regau Schörflingerstraße 14 beim Trödler Abraham.<br>Bei uns finden Sie von der Waschmaschine bis zu hochwertigen Antiquitäten alles zum Bestpreis. Durch unsere täglichen Entrümpelungen ist ständig für Nachschub gesorgt.<br>Jeden Freitag    14:00 - 17:00 Uhr<br>Jeden Samstag  09:00 - 12:00 Uhr<br>Tel.: 0664 1314796<br>Mail: antikstube@yahoo.de<br><br>
+				
+		
+				<b>Telefon:</b> 0664 12314796<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:antikstube@yahoo.de">antikstube@yahoo.de</a><br><br>
+		
+</div>
+                  
+                  <div id="in20fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=druckservice">Druckservice</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Vinyl & Music Festival  – Yes we sound<br><br>Platten, Plattenpräsentationen, Instrumente, Poster, Tattoos, Opem-Air-Bühne,<br><br>Größtes Vinyl-Event im deutschsprachigen Raum mit rund 100 internationalen und nationalen Ausstellern| Händlern <br><br>Plattenbörse | Wiener Instrimente Salon | Indie Label Markt |  14 Live-Acts auf 2 Bühnen | Streetfood, Drinks & Coffee<br><br>
+				
+		
+				<b>Telefon:</b> 019798600<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.vinyl-music.at" target="_new" rel="nofollow">http://www.vinyl-music.at</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/events/3682912872001642/" target="_new" rel="nofollow">https://www.facebook.com/events/3682912872001642/</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:philippi@vinyl-music.at">philippi@vinyl-music.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in21fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=andreas+frey+">Andreas Frey </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Jeden Samstag nur bei Schönwetter von 06:00-12:00 Uhr<br><br>Asphaltierte Fläche!<br><br>Anmeldung braucht man sich nicht einfach hinfahren. <br><br>Müll soll bitte wieder mitgenommen werden. <br><br>Auto oder Hänger bleibt hinter dem Tisch stehen. <br><br>3m Tisch 12€ (Tische sind selbst mitzunehmen)<br><br>WC vorhanden <br><br>Jeder ist erwünscht!<br><br>Für Speis und Trank ist gesorgt!<br><br>Freue mich auf jeden Besucher und Aussteller. <br><br>Telefonnummer: +43 681/ 20659402<br><br>
+				
+		
+				<b>Telefon:</b> +43 681/ 20659402<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:andreas.frey@gmx.at">andreas.frey@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in22fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=linde+">Linde </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Beheitzte Halle, saubere WC Anlage, kleine Kantine <br><br>Standpreis pro Tag 28 Euro, Wochenende 50 Euro, 5 Wochen buchen und nur 4 bezahlen 200 Euro, die Ware kann abgedeckt stehen bleiben<br><br>
+				
+		
+				<b>Telefon:</b> +436763829939<br><br>
+	    		
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/p/Hallenflohmarkt-Br%C3%BCnnerstrasse-100057288946528/" target="_new" rel="nofollow">https://www.facebook.com/p/Hallenflohmarkt-Br%C3%BCnnerstrasse-100057288946528/</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:sieglinde.kasper@outlook.com">sieglinde.kasper@outlook.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in23fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=pfarre+rannersdorf+">Pfarre Rannersdorf </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Das ist ein caritativer Flohmarkt<br><br>Es werden keine Stellplätze vermietet<br><br>Parkmöglichkeit gratis im Hof und weiter hinten auf der Wiese<br><br>Hauptstrasse ist Gebührenpflichtig<br><br>
+				
+		
+				<b>Telefon:</b> 06765188088<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://pfarrverband-alanova.at" target="_new" rel="nofollow">http://pfarrverband-alanova.at</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:hele.leitner@gmail.com">hele.leitner@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in24fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=pfarre+payerbach">Pfarre Payerbach</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Jeden ersten Samstag im Monat von 14:00 bis 17:00 findet bei jedem Wetter der Flohmarkt statt. <br><br>Individuelle Besuche können unter der Telefonnummer 06607020707 vereinbart werden. <br><br>Reichhaltige Auswahl von Kleidung Erwachsener und Kinder, Küchenausstattung, Sportausstattung, Spiele, Freizeit, Bücher, Schmuck, Sammlerstücke, Haushaltsauflösungen....<br><br>Ausreichend Parkplätze am Ortsplatz. Zu Fuß finden Sie hinter der Kirche das Pfarrheim, im Keller findet der Flohmarkt statt. Anreise per Bahn und fünf-minütigen Fußweg möglich. <br><br>Sehr gutes Café am Ortsplatz. <br><br>Von Mai bis Oktober findet gleichzeitig ein Monatsmarkt statt mit heimischen landwirtschaftlichen Produkten. <br><br>Viele Ausflugs- und Wandermöglichkeiten in unmittelbarer Umgebung.<br><br>
+				
+		
+				<b>Telefon:</b> 06607020707<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:dr.wallner@gmx.at">dr.wallner@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in25fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=elternverein+kirchbach">Elternverein Kirchbach</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Flohmarkt für Groß und Klein mit Kinderschminken, damit die Großen in Ruhe einkaufen können.<br><br>Buffet mit Getränken, Mehlspeisen und Broten. Der Reinerlös kommt den Schülern der VS und MS Kirchbach zugute.<br><br>Standgebühr 9 Euro<br><br>Anmeldung unter 0664 50 20 145 Melanie Wagner<br><br>
+				
+		
+				<b>Telefon:</b> 0664 50 20 145<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:melaniewagner1@gmx.at">melaniewagner1@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="zaehlerstand" style="display:none">
+        		  25        		  </div>
+
+<!--END / MAINTABLE-->
+
+		 
+
+
+
+
+
+<div style="background-color:#FFFFFF;width:100%;margin:0 0 0 3px;padding:3px;font-size:14px;">
+Ihre Veranstaltung ist nicht gelistet? Über das Online-Formular unter <a href="../termine/termineintrag.php" target="_blank"><strong>Termin eintragen</strong></a> können Sie Ihren Markt kostenlos eintragen.
+</div>
+	
+	
+	
+	
+<div style="margin:10px 0 0 3px;width:100%;padding:3px 0 0 3px;font-size:13px;font-weight:bold;">
+<a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=675">nächsten Termine anzeigen</a><br><br>
+
+         		  <b>Seite:</b> &nbsp;
+         		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=0">1</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=25">2</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=50">3</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=75">4</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=100">5</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=125">6</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=150">7</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=175">8</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=200">9</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=225">10</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=250">11</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=275">12</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=300">13</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=325">14</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=350">15</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=375">16</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=400">17</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=425">18</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=450">19</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=475">20</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=500">21</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=525">22</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=550">23</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=575">24</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=600">25</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=625">26</a> &middot;
+						   							        		  	        		    	        			   <span class="weiter"><b>&nbsp;27&nbsp;</b></span> &middot;
+	        				        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=675">28</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=700">29</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=725">30</a> &middot;
+						   							        		  
+<br><br>
+<script type="text/javascript"><!--
+google_ad_client = "pub-1759271606493152";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_type = "text_image";
+//2009-04-05: flohmarktkalender,flohmarktkalender_neu,flohmarktkalender_unten_728x90, flohmaerkte
+google_ad_channel = "4571705336+1316906356+7812019242+4847408097";
+google_color_border = "FFFFFF";
+google_color_bg = "FFFFFF";
+google_color_link = "5D6A9C";
+google_color_text = "000000";
+google_color_url = "5D6A9C";
+google_ui_features = "rc:6";
+//-->
+</script>
+<script type="text/javascript"
+  src="https://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</div>
+
+</div>
+  <!--Footer-->
+       <br><div id="footer" style="width:970px;margin:0 0 0 20px;"><a href="https://www.flohmarkt.at/kontakt.php">©  2026  flohmarkt.at | Kontakt | Impressum </a> | <a href="https://www.flohmarkt.at/datenschutz.php">Datenschutz</a>&nbsp;| <a href="https://www.flohmarkt.at/uebersicht/">Sitemap</a>&nbsp; </div>
+
+<br><br>
+
+<script type="text/javascript">
+    window.cookieconsent_options = {"message":"flohmarkt.at verwendet Cookies. Sie helfen uns bei der Bereitstellung unserer Dienste. Weiters verarbeiten unsere Werbepartner Ihre persönlichen Daten mithilfe von Technologien wie Cookies, um Informationen auf Ihrem Gerät zu speichern und darauf zuzugreifen, um personalisierte Anzeigen einzublenden. Mit der Nutzung der Webseite erklären Sie sich damit einverstanden.","dismiss":"OK!","learnMore":"Weitere Informationen","link":"https://www.flohmarkt.at/datenschutz.php","theme":"dark-bottom"};
+</script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/1.0.9/cookieconsent.min.js"></script>
+
+</body>
+</html>

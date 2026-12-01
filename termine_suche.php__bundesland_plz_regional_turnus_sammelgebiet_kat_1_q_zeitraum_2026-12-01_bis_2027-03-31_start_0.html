@@ -1,0 +1,1558 @@
+ <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Language" content="de">
+	<meta http-equiv="Expires" content="0">
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<META NAME="description" CONTENT="Flohmarktkalender">
+    <META NAME="KEYWORDS" CONTENT="Flohmarkt kalender">
+	 <META NAME="robots" CONTENT="noindex,nofollow">
+	<link rel=stylesheet type="text/css" href="../css/style.css">
+	<title>Flohmarkt-Kalender</title>
+	
+
+<style type="text/css">
+#suchleiste {
+height:30px;
+background-color:#EEF3F9;
+/*background-color:#F4F7FB;*/
+width:100%;
+}
+
+#suchleiste form {
+margin:1px 0 0 0;
+color:#b4b4b4;
+float:left;
+display:inline;
+font-weight:bold;
+white-space:nowrap;
+background-color:#EEF3F9;
+}
+
+#suchleiste select {
+font-size:13px;
+color:#5a5a5a;
+}
+
+#suchleiste input{
+font-size:13px;
+color:#5a5a5a;
+}
+
+#header
+{
+width:995px;
+height:43px;
+background-color:#FFF;
+margin:0 0 0 0;
+}
+
+.infoboxOben {
+width:100%;border:1px solid #CBDDED;background-color:#FFFFFF;padding:3px;margin:0 0 10px 0;
+}
+.infoboxOben2 {
+font-size:8pt;background-color:#F4F7FB;padding:3px;
+}
+.text_bold {color:black;font-weight:bold;}
+b {color:#6c6c6c;}
+</style>
+<script src="js/functions.js" type="text/javascript"></script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1759271606493152"
+     crossorigin="anonymous"></script>
+</head>
+
+<body onload="show_icons()">
+
+<div id="header">
+<a href="../" name="Flohmarkt">
+    <img class="logo" src="../pics/logo/logo_neu.jpg" alt="Kleinanzeigen"></a>
+<h1>Flohmarktkalender</h1>
+<p>
+Flohmarkttermine &ouml;sterreichweit: Floh- & Trödelmärkte, Antikmärte, Kinderflohmärkte, Pfarrflohmärkte,...
+</p>
+</div>
+<!-- google_ad_section_start(weight=ignore) -->
+
+<div id="navleiste" style="letter-spacing:0.2px;">
+<div style="padding:7px 0 0 150px;"><a  href="../">Online-Flohmarkt</a>&nbsp;&middot;&nbsp; <a  href="../termine/">Flohmarktkalender</a> &nbsp;&middot;&nbsp; <a href="../oesterreich/">Regionen</a> &nbsp;&middot;&nbsp; <a href="../mitfahrgelegenheit/">Mitfahr-Börse</a> &nbsp;&middot;&nbsp; <a href="../inserieren.php">Inserieren</a> 
+</div></div>
+
+<div style="padding:2px;font-size:11px;width:970px;margin:20px 0 0 20px;font-weight:bold;">
+<a href="../">Startseite</a>&nbsp;&middot;&nbsp;<a href="../termine">Terminsuche</a>&nbsp;&middot;&nbsp;<a href="../termine/termineintrag.php">Termin eintragen</a>
+</div>
+<div style="width:970px;margin:2px 0 0 20px;border:1px solid #CBDDED;padding:3px;">
+<div id="suchleiste">
+
+<form method="get" action="suche.php" name="formular_suche">
+
+&nbsp;<select size="1" name="kat">
+<option value="">alle Veranstaltungskategorien</option>
+<option value="1"  selected>Flohmarkt</option>
+<option value="2" >Benefiz- Vereins- & Pfarrflohmarkt</option>
+<option value="3" >Kinderflohmarkt & Kindersachen-Börse</option>
+<option value="4" >Hausflohmarkt & Wohnungsflohmarkt</option>
+<option value="5" >Sammlerbörse</option>
+<option value="6" >Oldtimerveranstaltung</option>
+<option value="7" >Kunst & Antiquitätenmesse</option>
+<option value="8" >Auktionen</option>
+<option value="9" >Ausstellung</option>
+</select>
+<select size="1" name="bundesland">
+<option value="" selected>ganz Österreich</option>
+<option value="wien">Wien</option>
+<option value="burgenland">Burgenland</option>
+<option value="niederoesterreich">Niederösterreich</option>
+<option value="oberoesterreich">Oberösterreich</option>
+<option value="salzburg">Salzburg</option>
+<option value="steiermark">Steiermark</option>
+<option value="kaernten">Kärnten</option>
+<option value="tirol">Tirol</option>
+<option value="vorarlberg">Vorarlberg</option>
+</select>&nbsp;&nbsp;
+PLZ:<input type="text" name="plz" size="5" value="">
+
+<select size="1" name="zeitraum" class="font">
+<option value="2026-12-01_bis_2026-12-08">nächsten 7 Tage</option>
+<option value="2026-12-01_bis_2026-12-31">nächsten 30 Tage</option>
+<option value="2026-12-01_bis_2027-03-01">nächsten 90 Tage</option>
+<option value="2026-12-01_bis_2026-12-31">bis Ende 2026</option>
+<option value="2026-12-01_bis_2027-12-31">bis Ende 2027</option>
+<option value="2026-01-01_bis_2026-01-31">2026: Jänner</option>
+<option value="2026-02-01_bis_2026-02-28">2026: Februar</option>
+<option value="2026-03-01_bis_2026-03-31">2026: März</option>
+<option value="2026-04-01_bis_2026-04-30">2026: April</option>
+<option value="2026-05-01_bis_2026-05-31">2026: Mai</option>
+<option value="2026-06-01_bis_2026-06-30">2026: Juni</option>
+<option value="2026-07-01_bis_2026-07-31">2026: Juli</option>
+<option value="2026-08-01_bis_2026-08-31">2026: August</option>
+<option value="2026-09-01_bis_2026-09-30">2026: September</option>
+<option value="2026-10-01_bis_2026-10-31">2026: Oktober</option>
+<option value="2026-11-01_bis_2026-11-30">2026: November</option>
+<option value="2026-12-01_bis_2026-12-31">2026: Dezember</option>
+<option value="?">-----------------------------</option>
+<option value="2027-01-01_bis_2027-01-31">2027: Jänner</option>
+<option value="2027-02-01_bis_2027-02-28">2027: Februar</option>
+<option value="2027-03-01_bis_2027-03-31">2027: März</option>
+</select>&nbsp;&nbsp;
+Suchbegriff:<input type="text" name="q" size="14" value="">	
+<input type="submit" value="Suche" style="background:url('../pics/css/button_orange.gif') left top repeat-x;color:white;font-weight:bold;border:1px solid #EA9D32;">
+<input type="hidden" name="sammelgebiet" value="">
+<input type="hidden" name="regional" value="">
+<input type="hidden" name="turnus" value="">
+
+</form>
+
+
+</div>
+
+
+
+<!---Werbeflaeche--->
+<!---Werbefläche Ende--->
+
+				  			
+	 
+	
+<br>
+		
+	
+ 
+		  
+<br>
+<div style="float:right;width:300px;font-weight:bold;font-size:11px;font-weight:bold;">
+<span id="open_links" style="display:none;"><a href="Javascript:Allezeigen();">Alle Infos einblenden</a><b> | </b>
+<a href="Javascript:Allezu();">Alle Infos ausblenden</a></span>
+</div><br>
+
+
+		 
+		<!---Anzeige der Suchergebnisse 9FAECC   --->
+		   <table border="0" cellspacing="4" cellpadding="2" width="100%" name="tab_anzeige">
+         		  
+				  <tr style="background:url('../pics/css/bg_verlauf_25.gif') left top repeat-x;">
+         		  <td align="center" width="11.5%" class="text_bold">Datum</td>
+				    <td align="center" width="12.5%" class="text_bold">Uhrzeit</td>	
+					 <td align="center" width="30%" class="text_bold">Art der Veranstaltung</td>
+         		  <td align="center" width="3%" class="text_bold">PLZ</td>
+         		  <td align="center" width="16%" class="text_bold">Ort</td>
+				   <td align="center" width="27%" class="text_bold">Adresse</td>
+         		 
+				 
+					
+         		  </tr>
+				  
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Di 01.12 bis<br>Do 03.12.2026				  </td>				  
+				  <td>DI & DO 10-12,13-17<br>MI 13-17 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_1_icon" style="display:none;"><a href="Javascript:Infozeigen('1');">
+                  Flohmarkt Nachbarschaftszentrum 7 <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_1_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('1')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1070</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Schottenfeldgasse 29, Eingang 2&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in1fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in1foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-flohmarkt-nachbarschaftszentrum-7-wien-schottenfeldgasse-29-eingang-2.jpg','1772','1177');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-flohmarkt-nachbarschaftszentrum-7-wien-schottenfeldgasse-29-eingang-2.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Di 01.12 bis<br>Mi 02.12.2026				  </td>				  
+				  <td>DI 13-17<br>MI 10-16 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_2_icon" style="display:none;"><a href="Javascript:Infozeigen('2');">
+                  Schöne Sachen Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_2_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1160</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Stöberplatz, 2 / 3&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in2fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in2foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Mo 30.11 bis<br>Do 03.12.2026				  </td>				  
+				  <td>Zu unseren Öffnungszeiten laut Homepage&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_3_icon" style="display:none;"><a href="Javascript:Infozeigen('3');">
+                  Kindersachen- Krimskrams- Flohmarkttisch  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_3_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1020</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Vorgartenstraße 145 - 157 Stiege 1, EG&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in3fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in3foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Mo 30.11 bis<br>Do 03.12.2026				  </td>				  
+				  <td>siehe Info&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_4_icon" style="display:none;"><a href="Javascript:Infozeigen('4');">
+                  Mini- Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_4_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1060</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Bürgerspitalgasse 4 - 6&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in4fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in4foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Mo 30.11 bis<br>Mi 02.12.2026				  </td>				  
+				  <td>MO 8-12<br>MI 13-18 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_5_icon" style="display:none;"><a href="Javascript:Infozeigen('5');">
+                  Flohmarkt - Missionskreis Bergheim <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_5_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">5101</td>
+         		  <td style="font-weight:bold;">Bergheim&nbsp;</td>
+				   <td>Fischachstraße 39&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in5fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in5foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Mo 30.11 bis<br>Sa 05.12.2026				  </td>				  
+				  <td>MO-FR 8-17<br>SA 8-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_6_icon" style="display:none;"><a href="Javascript:Infozeigen('6');">
+                  Flohmarkt der Kfb <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_6_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">5201</td>
+         		  <td style="font-weight:bold;">Seekirchen&nbsp;</td>
+				   <td>Wallerseestraße 57 ( Ehem. Lagerhaus )&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in6fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in6foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Mi 02.12.2026				  </td>				  
+				  <td>10-16:30 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_7_icon" style="display:none;"><a href="Javascript:Infozeigen('7');">
+                  Flohmarkt im Nachbarschaftszentrum Josefstadt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_7_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1080</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Florianigasse 24&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in7fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in7foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Mi 02.12.2026				  </td>				  
+				  <td>09-16 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_8_icon" style="display:none;"><a href="Javascript:Infozeigen('8');">
+                  Henry BEKLEIDUNGS Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_8_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2020</td>
+         		  <td style="font-weight:bold;">Hollabrunn&nbsp;</td>
+				   <td>Aspersdorferstraße 34&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in8fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in8foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Mi 02.12.2026				  </td>				  
+				  <td>09-11:30 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_9_icon" style="display:none;"><a href="Javascript:Infozeigen('9');">
+                  wöchentlicher Pfarrflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_9_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2322</td>
+         		  <td style="font-weight:bold;">Gemeinde Zwölfaxing&nbsp;</td>
+				   <td>Zwölfaxing, Himbergerstraße 1&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in9fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in9foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Mi 02.12.2026				  </td>				  
+				  <td>10-15 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_10_icon" style="display:none;"><a href="Javascript:Infozeigen('10');">
+                  Bücherflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_10_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2700</td>
+         		  <td style="font-weight:bold;">Wiener Neustadt&nbsp;</td>
+				   <td>Neukloster&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in10fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in10foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Mi 02.12.2026				  </td>				  
+				  <td>17-19 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_11_icon" style="display:none;"><a href="Javascript:Infozeigen('11');">
+                  Advent- u. Weihnachtsmärktle <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_11_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">6900</td>
+         		  <td style="font-weight:bold;">Bregenz&nbsp;</td>
+				   <td>Pfarre Mariahilf Flohmarktkeller&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in11fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in11foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Mi 02.12.2026				  </td>				  
+				  <td>13-18 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_12_icon" style="display:none;"><a href="Javascript:Infozeigen('12');">
+                  Bücherflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_12_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('12')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2522</td>
+         		  <td style="font-weight:bold;">Oberwaltersdorf&nbsp;</td>
+				   <td>Kulturstraße 1&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in12fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in12foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/buecherflohmarkt-oberwaltersdorf-kulturstrasse-1-bettfedernfabrik.JPG','1800','1350');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/buecherflohmarkt-oberwaltersdorf-kulturstrasse-1-bettfedernfabrik.JPG&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Do 03.12.2026				  </td>				  
+				  <td>8-12:30 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_13_icon" style="display:none;"><a href="Javascript:Infozeigen('13');">
+                  Textilflohmarkt der Caritas Socialis <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_13_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1090</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Pramerg. 12 / Eingang Ecke Müllnergasse&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in13fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in13foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Do 03.12.2026				  </td>				  
+				  <td>16-19 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_14_icon" style="display:none;"><a href="Javascript:Infozeigen('14');">
+                  Antiquitäten Flohmarktcenter <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_14_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('14')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">8073</td>
+         		  <td style="font-weight:bold;">Feldkirchen bei Graz&nbsp;</td>
+				   <td>Triester Straße 200&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in14fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in14foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/antiquitaeten-flohmarktcenter-feldkirchen-bei-graz-triester-strasse-200.jpg','512','512');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/antiquitaeten-flohmarktcenter-feldkirchen-bei-graz-triester-strasse-200.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Do 03.12 bis<br>So 06.12.2026				  </td>				  
+				  <td>07-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_15_icon" style="display:none;"><a href="Javascript:Infozeigen('15');">
+                  Hallenflohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_15_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">8403</td>
+         		  <td style="font-weight:bold;">Lebring&nbsp;</td>
+				   <td>Grazerstraße 2&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in15fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in15foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Do 03.12 bis<br>Fr 04.12.2026				  </td>				  
+				  <td>DO 13-17<br>FR 9-12 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_16_icon" style="display:none;"><a href="Javascript:Infozeigen('16');">
+                  Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_16_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1030</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Barichgasse&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in16fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in16foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Do 03.12.2026				  </td>				  
+				  <td>9-12:30 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_17_icon" style="display:none;"><a href="Javascript:Infozeigen('17');">
+                  Der DonnerstagsFLOH - tolle Schätze warten! <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_17_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1020</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Vorgartenstraße 145 - 157 Stiege 1, EG&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in17fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in17foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Do 03.12.2026				  </td>				  
+				  <td>8-12:30 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_18_icon" style="display:none;"><a href="Javascript:Infozeigen('18');">
+                  Krims- Krams- Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_18_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1090</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Pramerg. 12 / Bei Flohmarkt Läuten&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in18fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in18foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Do 03.12.2026				  </td>				  
+				  <td>DO15-19<br>SA9-13 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_19_icon" style="display:none;"><a href="Javascript:Infozeigen('19');">
+                  Flohmarkt der Pfarre Bad Aussee <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_19_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">8990</td>
+         		  <td style="font-weight:bold;">Bad Aussee&nbsp;</td>
+				   <td>Kirchengasse 26&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in19fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in19foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Fr 04.12 bis<br>Sa 05.12.2026				  </td>				  
+				  <td>16-21 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_20_icon" style="display:none;"><a href="Javascript:Infozeigen('20');">
+                  Hirschen- Flohmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_20_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('20')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1060</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Hirschengasse 5&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in20fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in20foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-hirschen-flohmarkt-wien-hirschengasse-5.jpg','1240','1859');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-hirschen-flohmarkt-wien-hirschengasse-5.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Fr 04.12 bis<br>So 06.12.2026				  </td>				  
+				  <td>9-17 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_21_icon" style="display:none;"><a href="Javascript:Infozeigen('21');">
+                  FLOHMARKT PRINZERSDORF  <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_21_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('21')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">3385</td>
+         		  <td style="font-weight:bold;">Prinzersdorf&nbsp;</td>
+				   <td>Wachaustr. 45&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in21fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in21foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/flohmarkt-prinzersdorf-prinzersdorf-wachaustr-45.jpg','957','1678');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/flohmarkt-prinzersdorf-prinzersdorf-wachaustr-45.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Fr 04.12 bis<br>Di 08.12.2026				  </td>				  
+				  <td>12-20 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_22_icon" style="display:none;"><a href="Javascript:Infozeigen('22');">
+                  Afrikanischer Weihnachtsmarkt <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_22_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('22')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">1190</td>
+         		  <td style="font-weight:bold;">Wien&nbsp;</td>
+				   <td>Gunoldstraße 12+14&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in22fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in22foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-afrikanischer-weihnachtsmarkt-wien-gunoldstrasse12-14.jpg','802','725');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-afrikanischer-weihnachtsmarkt-wien-gunoldstrasse12-14.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Fr 04.12 bis<br>So 06.12.2026				  </td>				  
+				  <td>FR 13-18<br>SA 8-16<br>SO 8-16 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_23_icon" style="display:none;"><a href="Javascript:Infozeigen('23');">
+                  Flohmarkt Sägemühle / Krumbach <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_23_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('23')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2851</td>
+         		  <td style="font-weight:bold;">Krumbach NÖ&nbsp;</td>
+				   <td>Sägemühle 2 ( Ehem. Lagerhaus )&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in23fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in23foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/2026-flohmarkt-saegemuehle-krumbach-krumbach-noe-saegemuehle-2-ehem-lagerhaus.jpg','700','990');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/2026-flohmarkt-saegemuehle-krumbach-krumbach-noe-saegemuehle-2-ehem-lagerhaus.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#EEF3F9" style="color:#6c6c6c;">
+         		  <td>Fr 04.12 bis<br>So 06.12.2026				  </td>				  
+				  <td>SA+SO/FEIERTAG 9-17 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_24_icon" style="display:none;"><a href="Javascript:Infozeigen('24');">
+                  Flohmarkt Hollabrunn <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_24_load" style="">loading...</span>
+				  
+				   				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">2020</td>
+         		  <td style="font-weight:bold;">Hollabrunn&nbsp;</td>
+				   <td>Aumühlgasse 10&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in24fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in24foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		          		  -
+        		          		  </td>
+        		  </tr>
+
+				  				  <tr bgcolor="#F4F7FB" style="color:#6c6c6c;">
+         		  <td>Fr 04.12.2026				  </td>				  
+				  <td>14:30-18 Uhr&nbsp;</td>
+				  <td style="font-weight:bold;"><span id="info_25_icon" style="display:none;"><a href="Javascript:Infozeigen('25');">
+                  FlohmarktLaden der evang. Kirchengemeinde Steyr <img src="pics/admin_objects_beschreibung.gif" border="0" width="15" height="15"></a></span>
+         		  <span id="info_25_load" style="">loading...</span>
+				  
+				            		  <a href="Javascript:Infozeigen('25')">
+         		  <img src="../pics/foto_icon_small.gif" width="16" height="11" border="0" alt="Bild">
+         		  </a>              
+         		  				  
+				  				 
+				  </td>
+				   <td style="font-weight:bold;">4400</td>
+         		  <td style="font-weight:bold;">Steyr&nbsp;</td>
+				   <td>Hessenplatz 2&nbsp;</td>
+         		  
+         		
+
+         		  </tr>
+
+				  <tr id="in25fo" style="display:none">
+        		  <td colspan="5" bgcolor="#FFFFFF" >
+        		  <div id="in25foshow"></div>
+        		  </td>
+        		  <td colspan="3" bgcolor="#FFFFFF" align="center" style="vertical-align:middle;" >
+        		  &nbsp;
+        		                              
+        					<a href="Javascript:pic_open('https://www.flohmarkt.at/bilder/termine/flohmarktladen-der-evang-kirchengemeinde-steyr-steyr-bahnhofstr-20.jpg','345','768');" class="link_bold"><img src="thumbnail.php?image=https://www.flohmarkt.at/bilder/termine/flohmarktladen-der-evang-kirchengemeinde-steyr-steyr-bahnhofstr-20.jpg&foto_max_breite=150&type=jpg"><br>Original-Foto anzeigen</a>
+        			  	         		          		  </td>
+        		  </tr>
+
+				  </table>
+				  
+
+
+
+				  
+                  <div id="in1fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=wiener+hilfswerk+nachbarschaftszentrum+7">Wiener Hilfswerk Nachbarschaftszentrum 7</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Liebe Flohmarktbesucher*innen! <br><br>Besuchen Sie uns im Wiener Hilfswerk, Nachbarschaftszentrum 7, Schottenfeldgasse 29/2, 1070 Wien. Unser Flohmarkt bietet ein umfangreiches Sortiment!<br><br>Sollten Sie zu Hause ausmustern, wir übernehmen sehr gerne Ihre gut erhaltene Bekleidung, Bettwäsche, Hand-Geschirr-Bade-Leintücher, Hausrat, Besteck, Gläser, Teller, Tassen, Kaffeemaschinen, Werkzeug, Bastelutensilien, Spielsachen Lampen, Vorhänge, Schuhe, Stiefel, Puppen, Teddybären, Bücher, CDs, DVDs, Wolle, Handarbeitssachen, Taschen uvm., ebenso Haushaltsgeräte die tadellos funktionieren, wie Mixer, Bügeleisen, Bügelbrett, Wäscheaufhänger, Kaffeemaschine, Toaster etc.<br><br>Wenn Sie Spenden abgeben möchten freuen wir uns über Ihren Anruf oder Ihre email. 01/ 512 36 61 -3360 oder nbz7@wiener.hilfswerk.at<br><br>
+				
+		
+				<b>Telefon:</b> 0151236613360<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://nachbarschaftszentren.at/" target="_new" rel="nofollow">https://nachbarschaftszentren.at/</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://facebook.com/NBZ7.Neubau/." target="_new" rel="nofollow">https://facebook.com/NBZ7.Neubau/.</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz7@wiener.hilfswerk.at">nbz7@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in2fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=wiener+hilfswerk+nachbarschaftszentrum+16">Wiener Hilfswerk Nachbarschaftszentrum 16</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					schöne ausgewählte Sachen, Geschirr, Schmuck, Kleidung, Bücher, ...<br><br>
+				
+		
+				<b>Telefon:</b> 0151236613550<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://nachbarschaftszentren.at/standorte/nbz16" target="_new" rel="nofollow">https://nachbarschaftszentren.at/standorte/nbz16</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz16@wiener.hilfswerk.at">nbz16@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in3fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=wiener+hilfswerk+nachbarschaftszentrum+2+-+leopoldstadt">Wiener Hilfswerk Nachbarschaftszentrum 2 - Leopoldstadt</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Öffnungszeiten<br>(ausgenommen Feiertage)<br>Mo.08.30–12.00 & 13.00–16.00 Uhr<br>jeder 1. Montag im Monat bis 18.30 Uhr<br>Di.08.30–12.00 Uhr<br>Mi.09.00–15.00 Uhr<br>Do.08.30–13.00 Uhr<br><br><br>
+				
+		
+				<b>Telefon:</b> 0151236613200<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://nachbarschaftszentren.at/standorte/nbz2" target="_new" rel="nofollow">https://nachbarschaftszentren.at/standorte/nbz2</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz2@wiener.hilfswerk.at">nbz2@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in4fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=wiener+hilfswerk%2C+nachbarschaftszentrum+6">Wiener Hilfswerk, Nachbarschaftszentrum 6</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Eine kleine, aber feine Auswahl an Erwachsenen-, Kinder- und Babykleidung, Schuhen, Accessoires, Kinderspielzeug und Büchern steht bei unserem Dauerflohmarkt zur Verfügung. <br><br>Mo 9-12 u 13-17<br>Di 13-16<br>Mi 9-12 und 13-15<br>Do 9-12 und 13-17<br>Dauerflohmarkt, immer zu den Öffnungszeiten<br><br><br>Beachten Sie bitte kurzfristige Veränderungen unserer Öffnungszeiten auf unserer Homepage!<br><br>
+				
+		
+				<b>Telefon:</b> 01/512 36 61 - 3310<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://www.nachbarschaftszentren.at/standorte/nbz6" target="_new" rel="nofollow">https://www.nachbarschaftszentren.at/standorte/nbz6</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/Nachbarschaftszentren.Wiener.Hilfswerk" target="_new" rel="nofollow">https://www.facebook.com/Nachbarschaftszentren.Wiener.Hilfswerk</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz6@wiener.hilfswerk.at">nbz6@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in5fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=missionskreis+-+bergheim%2C+frau+elisabeth+reitmeier">Missionskreis - Bergheim, Frau Elisabeth Reitmeier</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Kleidung, Wäsche, Schuhe und Dinge des Alltags<br><br>jeden  Montag von 8 - 12 Uhr<br>jeden Mittwoch von 13 - 18 Uhr<br><br>jeden 1. Samstag im Monat vormittags<br><br>
+				
+		
+				<b>Telefon:</b> 0699 121 39 141<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:elisabeth.reitmeier@gmx.at">elisabeth.reitmeier@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in6fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=katholische+frauenbewegung+%2F+kleidersammlung">Katholische Frauenbewegung / Kleidersammlung</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Sonntag und Feiertag keine Spendenabgabe möglich<br><br>Unser Progamm:<br><br>*Hilfe für Menschen in Not<br><br>*Müllvermeidung durch Wiederverwertung<br><br>*Kommunikationszentrum für Aktive<br><br>* Sachspenden können nur während der Arbeitszeiten abgegeben werden.<br><br>Die Kleidersammlung Seekirchen besteht seit 1977 und hat sich von kleinen Anfängen mit 3 Frauen zu einem Unternehmen mit ca. 120 Mitarbeitern entwickelt. Unser Flohmarkt ist in der Wallerseestraße 57 5201 Seekirchen. Spendenannahme nur von Montag bis Freitag von 8 bis 17 Uhr  Samstag von 8 bis 12 Uhr möglich. Außer Sonn und Feiertage. Daher ist Sonntag und Feiertage auch keine Spendenannahme möglich. <br><br>Die Einnahmen werden z. B. für soziale Projekte von &quot;Hope for Future&quot; verwendet.<br><br>
+				
+		
+				<b>Telefon:</b> 06645686200<br><br>
+	    		
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/kleidersammlungseekirchen/" target="_new" rel="nofollow">https://www.facebook.com/kleidersammlungseekirchen/</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:maria.sr@kaml.com">maria.sr@kaml.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in7fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=whw+-+nbz+8">WHW - NBZ 8</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Sie sind auf der Suche nach preisgünstiger Kleidung, Schuhen, Spielsachen, Bücher, Hausrat, Modeschmuck, CD´s und DVD´s etc.? Dann sind Sie bei uns richtig. Es zahlt sich aus, jeden Mittwoch vorbei zu schauen. Gibt immer etwas anderes.<br><br>
+				
+		
+				<b>Telefon:</b> 043151236613400<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.nachbarschaftszentren.at/Standorte/nbz8" target="_new" rel="nofollow">http://www.nachbarschaftszentren.at/Standorte/nbz8</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz8@wiener.hilfswerk.at">nbz8@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in8fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=henry+laden+">Henry Laden </strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					reiner Bekleidungsflohmarkt<br><br>
+				
+		
+				<b>Telefon:</b> 05914457004<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:henryladen.hl@n.roteskreuz.at">henryladen.hl@n.roteskreuz.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in9fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=pfarre+zw%C3%B6lfaxing">Pfarre Zwölfaxing</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Sie finden bei uns:<br><br>Bekleidung, Gehschulen, Kleinkinderbetten, Spielsachen, Geschirr, Bettwäsche, Handtücher, Bücher, CD&#x91;s, Schallplatten, Elektrokleingeräte, <br><br>Immer wieder vergüstige Angebote<br><br>
+				
+		
+				<b>Telefon:</b> 069917078771<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:pfarre.zwoelfaxing@katholischekirche.at">pfarre.zwoelfaxing@katholischekirche.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in10fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=neukloster">Neukloster</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Es erwartet Sie ein reichhaltiges, übersichtlich sortiertes Angebot an Sachbüchern, Bildbänden, Koch-und Kinderbüchern, sowie Belletristik und Krimis, sowie DVDs und Scallplatten. Unsere Preise bewegen sich zwischen 1 und 5 Euro pro Buch. Der Erlös kommt zur Gänze dem Neukloster zugute!<br><br>
+				
+		
+				<b>Telefon:</b> 0676 330 70 18<br><br>
+	    		
+										
+		
+</div>
+                  
+                  <div id="in11fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=flohmarktteam+der+pfarre+mariahilf">Flohmarktteam der Pfarre Mariahilf</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Wir verkaufen Advent- und Weihnachtsartikel aller Art<br><br>
+				
+		
+				<b>Telefon:</b> k.A.<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:k.A.">k.A.</a><br><br>
+		
+</div>
+                  
+                  <div id="in12fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=verein+sobi">Verein SoBi</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Viele, die uns das Erste mal besuchen, erleben den &quot;WOW-Effekt&quot;!<br>Wir sind der etwas andere Bücherflohmarkt!<br><br>geöffnet jeden Mittwoch von 13 - 18 Uhr und<br>jeden 1. Sonntag im Monat von 14 - 17 Uhr<br>- Bücher nach Themenbereichen sortiert<br>- CDs, DVDs, Schallplatten<br><br>
+				
+		
+				<b>Telefon:</b> 0677 - 6476 1275<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://www.buchfloh.at/" target="_new" rel="nofollow">https://www.buchfloh.at/</a><br><br>
+										
+		
+</div>
+                  
+                  <div id="in13fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=caritas+socialis">Caritas Socialis</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Verschiedene Textilien, Schuhe, Taschen, Schmuck<br><br>
+				
+		
+				<b>Telefon:</b> 013105822<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:office@cs-beratung.wien">office@cs-beratung.wien</a><br><br>
+		
+</div>
+                  
+                  <div id="in14fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=rudolf+amon">Rudolf Amon</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Flohmarkt im Antiquitäten Flohmarktcenter Amon in Feldkirchen.<br><br>Standplatzinfos unter 0664/2010151<br><br>
+				
+		
+				<b>Telefon:</b> 06642010151<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://grazerhallenflohmarkt.wordpress.com/" target="_new" rel="nofollow">https://grazerhallenflohmarkt.wordpress.com/</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/profile.php?id=100063633967525" target="_new" rel="nofollow">https://www.facebook.com/profile.php?id=100063633967525</a><br><br>
+								
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@flohmarktcenter-amon.at">info@flohmarktcenter-amon.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in15fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=herbert+passath">Herbert Passath</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Beheizter Hallenflohmarkt direkt an der B67, mit zusätzlichen Ständen im Freien.<br><br>Aussteller sind jederzeit herzlich willkommen.<br><br>
+				
+		
+				<b>Telefon:</b> 06644560392<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:passath.herb@gmail.com">passath.herb@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in16fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=wiener+hilfswerk%2C+nachbarschaftszentrum+landstra%C3%9Fe">Wiener Hilfswerk, Nachbarschaftszentrum Landstraße</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Wir öffnen uns volles Flohmarktlager und bieten Kleidung & Schuhe für Kinder & Erwachsene, Geschirr, Hausrat, Taschen, Textilien, Bücher, Spielsachen und vieles mehr zu kleinen Preisen. Im Sinne der Nachhaltigkeit bitten wir eigene Taschen mitzubringen. Die Einnahmen kommen den Nachbarschaftszentren des Wiener Hilfswerks zugute.<br><br>
+				
+		
+				<b>Telefon:</b> 0151236613250<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.nachbarschaftszentren.at" target="_new" rel="nofollow">http://www.nachbarschaftszentren.at</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz3@wiener.hilfswerk.at">nbz3@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in17fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=wiener+hilfswerk+nachbarschaftszentrum+2+-+leopoldstadt">Wiener Hilfswerk Nachbarschaftszentrum 2 - Leopoldstadt</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					---<br><br>
+				
+		
+				<b>Telefon:</b> 0151236613200<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://nachbarschaftszentren.at/standorte/nbz2" target="_new" rel="nofollow">https://nachbarschaftszentren.at/standorte/nbz2</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:nbz2@wiener.hilfswerk.at">nbz2@wiener.hilfswerk.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in18fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=caritas+socialis">Caritas Socialis</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Geschirr, kleine Elektrogeräte, verschieden kleine Sachen, Spielzeug, Spiele, ...<br><br>
+				
+		
+				<b>Telefon:</b> 013105822<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:office@cs-beratung.wien">office@cs-beratung.wien</a><br><br>
+		
+</div>
+                  
+                  <div id="in19fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=pfarre+bad+aussee">Pfarre Bad Aussee</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Genug Parkplätze vorhanden <br><br>Geschirr, Keramik, Trachten, Kleidung,<br><br>
+				
+		
+				<b>Telefon:</b>  +43 660 52 61 500<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://www.salzkammergut.graz-seckau.at/pfarre/6020/pfarren/badaussee/tauschmarkt" target="_new" rel="nofollow">https://www.salzkammergut.graz-seckau.at/pfarre/6020/pfarren/badaussee/tauschmarkt</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:koberlchristine@gmail.com">koberlchristine@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in20fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=philip+schinko">Philip Schinko</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Hirschen-Flohmarkt – Nicht nur Flohmarkt!<br><br>Stöbern, entdecken und Schnäppchen finden in besonderer Atmosphäre!<br><br>Auf rund 200 m² Hallenfläche und 100 m² Innenhof erwartet euch eine bunte Mischung aus Kleidung, Büchern, Schallplatten, Geschirr, Dekoration, Vintage-Artikeln, Antiquitäten, Raritäten und vielen weiteren Fundstücken.<br><br>Das Besondere: In unseren schönen Gewölberäumen sind auch Kunstwerke verschiedenster Künstler ausgestellt. So verbinden sich Flohmarkt und Kunstausstellung zu einem besonderen Erlebnis.<br><br>Freitag, 4. und Samstag, 5. Dezember 2026, jeweils 16–21 Uhr.<br><br>Hirschengasse 5, 1060 Wien-Mariahilf<br><br>Vorbeikommen, gemütlich stöbern und überraschen lassen!<br><br>
+				
+		
+				<b>Telefon:</b> 06801582203<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="Hirschengasse 5" target="_new" rel="nofollow">Hirschengasse 5</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:info@freidimensional.at">info@freidimensional.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in21fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=theresa+stern">Theresa Stern</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Eine Halle gefüllt mit vielen Deco Waren, antik, rar, Schallplatten,  Wolle, REIT STIEFEL NEU, REITER ZUBEHÖR,   GROSSE Auswahl an KrimsKrams, kommt zum Stöbern und Plaudern<br><br><br><br>
+				
+		
+				<b>Telefon:</b> +43664 6485557<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://www.flohmarktprinzersdorf.at" target="_new" rel="nofollow">https://www.flohmarktprinzersdorf.at</a><br><br>
+						<b>Facebook:</b>&nbsp;
+			<a href="https://www.facebook.com/FlohmarktPrinzersdorf/" target="_new" rel="nofollow">https://www.facebook.com/FlohmarktPrinzersdorf/</a><br><br>
+								
+		
+</div>
+                  
+                  <div id="in22fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=afrika+tage+wien+festival">Afrika Tage Wien Festival</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Liebe Freundinnen und Freunde der Afrika Tage Wien,<br>Afrikanischer Weihnachtsmarkt • Kulinarik • Musik • Kultur • Unterhaltung<br>wir freuen uns sehr, euch ein besonderes Highlight zum Jahresende ankündigen zu dürfen!<br>Vom 4. bis 8. Dezember 2026 bringen wir mit Afrika Christmas Wien afrikanische Lebensfreude, Musik, Kulinarik und weihnachtliche Stimmung nach Wien! Wo: Wild Im West - Gunoldstrasse 12+14. 1190 Wien.<br>Freut euch auf fünf abwechslungsreiche Tage voller kultureller Vielfalt, Begegnungen und Unterhaltung für die ganze Familie.<br><br>Afrikanischer Weihnachtsmarkt<br>Täglich von 12:00 bis 22:00 Uhr<br>Entdeckt afrikanisches Kunsthandwerk, Mode, Schmuck, besondere Weihnachtsgeschenke und kulinarische Spezialitäten aus verschiedenen Regionen Afrikas.<br><br>Workshops & Familienprogramm<br>Täglich von 12:00 bis 18:00 Uhr Freier Eintritt.  Bitte besucht unsere Website für Tickets infos zu Workshops.<br>•Afrikanische Kochkurse - €55<br>•Trommelkreise zum Mitmachen - Kostenslos<br>•Kreative und kulturelle Workshops - €10<br>•Kinderprogramm für unsere kleinen Gäste - €5<br>•Tanz Workshops - €10<br><br> Afro Christmas Nights<br>20:00 bis 02:00 Uhr<br>Am Abend erwarten euch mitreißende DJ-Sets mit den besten Sounds aus Afrobeats, Amapiano, Afro House und Dancehall.<br><br>Aussteller gesucht – Jetzt Stand sichern!<br>Ihr möchtet eure Produkte oder kulinarischen Spezialitäten bei Africa Christmas Wien präsentieren?<br>Wir freuen uns über Anmeldungen von Gastronomie- und Handelsausstellern aus den Bereichen afrikanische Küche, Mode, Schmuck, Kunsthandwerk, Kosmetik, Kunst und Geschenkartikel.<br>Bitte nutzt ab sofort ausschließlich unser Online-Anmeldeformular, um euren Stand zu buchen:<br>https://afrika-tage.at/markt<br>Bei Fragen zur Anmeldung oder zu den Standplätzen erreicht ihr uns unter:<br>austeller@afrika-tage.at. | +43-664-5464-114<br><br>Die Standplätze sind begrenzt – wir empfehlen eine frühzeitige Anmeldung!<br><br><br>
+				
+		
+				<b>Telefon:</b> +43-664-5464-114<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="https://afrika-tage.at/markt" target="_new" rel="nofollow">https://afrika-tage.at/markt</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:austeller@afrika-tage.at">austeller@afrika-tage.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in23fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=k%C3%B6rner">Körner</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Standgebühr: Freitag € 7,-, Samstag € 12,-, Sonntag € 12,-; Wochenendpauschale (Fr+Sa+So) € 28,-<br><br>Freiflächen (tlw. überdacht) vorhanden!<br><br>
+				
+		
+				<b>Telefon:</b> 0664/365-08-72<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:a.szodl@gmx.at">a.szodl@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="in24fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=saure+ernst">Saure Ernst</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					600m2 Halle, Parkplätze, Info 0664/2305847<br><br>
+				
+		
+				<b>Telefon:</b> 0664/2305847<br><br>
+	    		
+				<b>Homepage:</b>&nbsp;
+			<a href="http://www.flohmarkt-hollabrunn.at/" target="_new" rel="nofollow">http://www.flohmarkt-hollabrunn.at/</a><br><br>
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:saure.ernst1964@gmail.com">saure.ernst1964@gmail.com</a><br><br>
+		
+</div>
+                  
+                  <div id="in25fohidden" style="display:none;">
+
+		<a href="#flohmarkt">nach oben</a>
+		
+		<br><br>
+
+		<b>Veranstalter:</b>&nbsp;
+					<strong><a href="suche.php?veranstalter=verein+zur+f%C3%B6rderung+evang.+kulturgutes">Verein zur Förderung evang. Kulturgutes</strong> <span style="font-size:11px;">(Alle Termine dieses Veranstalters)</span></a><br><br>
+				
+		<b>Beschreibung:</b><br>
+					Der Flohmarktladen der evangelischen Kirchengemeinde  Steyr bietet seit dem Frühjahr 2022 immer freitags zwischen 14:30  – 18:00 in der ehemaligen Polizeistation am  Steyrer Bahnhof (Hessenplatz) eine tolle Möglichkeit, gebrauchte Kleidung, Spielsachen, Geschirr aber auch gebrauchte Elektroartikel, Gepäckstücke und allerlei originelle Fundstücke zu erwerben. Der Erlös kommt unter anderem der Kinder- und Jugendarbeit der Gemeinde zugute. Das ehrenamtliche Team rund um Sonja Fertner und Georg Szekeres freut sich  mit frisch sortierter Ware  auf Ihren Besuch <br><br>      Wir machen keine Sommerpause<br><br>
+				
+		
+				<b>Telefon:</b> 07252-52083<br><br>
+	    		
+										
+		<b>Email-Adresse:</b>&nbsp;
+			<a href="mailto:heinz.juppe@gmx.at">heinz.juppe@gmx.at</a><br><br>
+		
+</div>
+                  
+                  <div id="zaehlerstand" style="display:none">
+        		  25        		  </div>
+
+<!--END / MAINTABLE-->
+
+		 
+
+
+
+
+
+<div style="background-color:#FFFFFF;width:100%;margin:0 0 0 3px;padding:3px;font-size:14px;">
+Ihre Veranstaltung ist nicht gelistet? Über das Online-Formular unter <a href="../termine/termineintrag.php" target="_blank"><strong>Termin eintragen</strong></a> können Sie Ihren Markt kostenlos eintragen.
+</div>
+	
+	
+	
+	
+<div style="margin:10px 0 0 3px;width:100%;padding:3px 0 0 3px;font-size:13px;font-weight:bold;">
+<a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=25">nächsten Termine anzeigen</a><br><br>
+
+         		  <b>Seite:</b> &nbsp;
+         		  	        		    	        			   <span class="weiter"><b>&nbsp;1&nbsp;</b></span> &middot;
+	        				        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=25">2</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=50">3</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=75">4</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=100">5</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=125">6</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=150">7</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=175">8</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=200">9</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=225">10</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=250">11</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=275">12</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=300">13</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=325">14</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=350">15</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=375">16</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=400">17</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=425">18</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=450">19</a> &middot;
+						   							        		  	        		    						   	        			   <a href="suche.php?kat=1&bundesland=&plz=&regional=&zeitraum=2026-12-01_bis_2027-03-31&turnus=&q=&sammelgebiet=&start=475">20</a> &middot;
+						   							        		  
+<br><br>
+<script type="text/javascript"><!--
+google_ad_client = "pub-1759271606493152";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_type = "text_image";
+//2009-04-05: flohmarktkalender,flohmarktkalender_neu,flohmarktkalender_unten_728x90, flohmaerkte
+google_ad_channel = "4571705336+1316906356+7812019242+4847408097";
+google_color_border = "FFFFFF";
+google_color_bg = "FFFFFF";
+google_color_link = "5D6A9C";
+google_color_text = "000000";
+google_color_url = "5D6A9C";
+google_ui_features = "rc:6";
+//-->
+</script>
+<script type="text/javascript"
+  src="https://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</div>
+
+</div>
+  <!--Footer-->
+       <br><div id="footer" style="width:970px;margin:0 0 0 20px;"><a href="https://www.flohmarkt.at/kontakt.php">©  2026  flohmarkt.at | Kontakt | Impressum </a> | <a href="https://www.flohmarkt.at/datenschutz.php">Datenschutz</a>&nbsp;| <a href="https://www.flohmarkt.at/uebersicht/">Sitemap</a>&nbsp; </div>
+
+<br><br>
+
+<script type="text/javascript">
+    window.cookieconsent_options = {"message":"flohmarkt.at verwendet Cookies. Sie helfen uns bei der Bereitstellung unserer Dienste. Weiters verarbeiten unsere Werbepartner Ihre persönlichen Daten mithilfe von Technologien wie Cookies, um Informationen auf Ihrem Gerät zu speichern und darauf zuzugreifen, um personalisierte Anzeigen einzublenden. Mit der Nutzung der Webseite erklären Sie sich damit einverstanden.","dismiss":"OK!","learnMore":"Weitere Informationen","link":"https://www.flohmarkt.at/datenschutz.php","theme":"dark-bottom"};
+</script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/cookieconsent2/1.0.9/cookieconsent.min.js"></script>
+
+</body>
+</html>
