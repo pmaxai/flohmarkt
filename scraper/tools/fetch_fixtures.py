@@ -77,7 +77,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("out", type=Path)
     ap.add_argument("--max-pages", type=int, default=40)
+    ap.add_argument("--urls", nargs="*", help="explicit seed URLs (replaces the default crawl)")
+    ap.add_argument("--follow", help="with --urls: only follow links matching this regex")
     args = ap.parse_args()
+    follow = re.compile(args.follow) if args.follow else None
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -88,7 +91,7 @@ def main() -> int:
 
     with ResilientClient(max_wait_per_request=420) as client:
         base = client.base_url
-        for s in SEEDS:
+        for s in args.urls or SEEDS:
             queue.append(urljoin(base, s))
 
         while queue and len(manifest["pages"]) < args.max_pages:
@@ -124,7 +127,10 @@ def main() -> int:
             for link in links:
                 if urlparse(link).netloc != urlparse(base).netloc or link in seen:
                     continue
-                if not any(p.search(link) for p in INTERESTING):
+                if args.urls:
+                    if not (follow and follow.search(link)):
+                        continue
+                elif not any(p.search(link) for p in INTERESTING):
                     continue
                 if "/veranstaltung/" in link:
                     if event_pages >= MAX_EVENT_PAGES:

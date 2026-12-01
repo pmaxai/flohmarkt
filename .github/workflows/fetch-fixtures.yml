@@ -8,6 +8,12 @@ on:
       max_pages:
         description: Maximum number of pages to download
         default: "40"
+      urls:
+        description: Space-separated seed URLs (empty = default crawl)
+        default: ""
+      follow:
+        description: With urls, only follow links matching this regex
+        default: ""
 
 permissions:
   contents: write
@@ -28,7 +34,15 @@ jobs:
       - name: Install scraper
         run: pip install -e scraper
       - name: Download sample pages
-        run: python scraper/tools/fetch_fixtures.py "$RUNNER_TEMP/raw" --max-pages "${{ inputs.max_pages || '40' }}"
+        env:
+          URLS: ${{ inputs.urls }}
+          FOLLOW: ${{ inputs.follow }}
+          MAX_PAGES: ${{ inputs.max_pages || '40' }}
+        run: |
+          args=(--max-pages "$MAX_PAGES")
+          if [ -n "$URLS" ]; then read -ra u <<< "$URLS"; args+=(--urls "${u[@]}"); fi
+          if [ -n "$FOLLOW" ]; then args+=(--follow "$FOLLOW"); fi
+          python scraper/tools/fetch_fixtures.py "$RUNNER_TEMP/raw" "${args[@]}"
       - name: Push to fixtures/raw branch
         run: |
           cd "$RUNNER_TEMP/raw"
