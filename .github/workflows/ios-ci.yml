@@ -7,6 +7,12 @@ on:
     branches: [main]
     paths: ["ios/**", ".github/workflows/ios-ci.yml"]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner (use macos-26-intel when arm64 runners are congested)
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 
 concurrency:
   group: ios-ci-${{ github.ref }}
@@ -14,7 +20,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 45
     defaults:
       run:
