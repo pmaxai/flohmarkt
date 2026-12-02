@@ -102,12 +102,23 @@ final class StoreTests: XCTestCase {
 
     func testLoadsFromCacheAndQueries() throws {
         let directory = tempDirectory()
-        try Data(sampleJSON.utf8).write(to: directory.appendingPathComponent("events.json"))
-        let store = MarketStore(sources: [], cacheDirectory: directory, defaults: freshDefaults())
+        // The private flohmarkt.at dataset is cached as-is (only written while signed in).
+        try Data(sampleJSON.utf8).write(to: directory.appendingPathComponent("flohmarkt-at.json"))
+        let store = MarketStore(backend: nil, cacheDirectory: directory, defaults: freshDefaults())
         XCTAssertEqual(store.markets.count, 3)
+        XCTAssertTrue(store.markets.allSatisfy { $0.source == Market.flohmarktAtSource })
         XCTAssertEqual(store.markets(on: "2026-12-05").map(\.id).sorted(), ["aaa-2026-12-05", "bbb-2026-11-30"])
         XCTAssertEqual(store.states, ["Steiermark", "Wien"])
-        XCTAssertNotNil(store.generatedAt)
+        XCTAssertNotNil(store.privateGeneratedAt)
+
+        store.setShowsPrivateData(false)
+        XCTAssertTrue(store.markets.isEmpty)
+        store.setShowsPrivateData(true)
+        XCTAssertEqual(store.markets.count, 3)
+
+        store.clearPrivateData()
+        XCTAssertTrue(store.markets.isEmpty)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: directory.appendingPathComponent("flohmarkt-at.json").path))
     }
 
     func testFavoritesPersistPerSeries() throws {

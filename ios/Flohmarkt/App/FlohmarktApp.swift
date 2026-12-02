@@ -2,15 +2,26 @@ import SwiftUI
 
 @main
 struct FlohmarktApp: App {
-    @State private var store = MarketStore()
+    @State private var store: MarketStore
+    @State private var auth: AuthStore
     @State private var favorites = FavoritesStore()
     @State private var location = LocationManager()
     @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        let backend = BackendConfig.current.map { SupabaseClient(config: $0) }
+        let auth = AuthStore(backend: backend)
+        let store = MarketStore(backend: backend)
+        store.adminToken = { await auth.validAccessToken() }
+        _auth = State(initialValue: auth)
+        _store = State(initialValue: store)
+    }
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(store)
+                .environment(auth)
                 .environment(favorites)
                 .environment(location)
                 .task {
@@ -20,11 +31,15 @@ struct FlohmarktApp: App {
                     DemoSupport.addDemoFavorites(store: store, favorites: favorites)
                     #endif
                 }
-                .onChange(of: store.generatedAt) { _, _ in
-                    favorites.update(from: store.markets)
-                    #if DEBUG
-                    DemoSupport.addDemoFavorites(store: store, favorites: favorites)
-                    #endif
+                .onChange(of: store.markets) { _, markets in
+                    favorites.update(from: markets)
+                }
+                .onChange(of: auth.isSignedIn) { _, signedIn in
+                    if signedIn {
+                        Task { await store.refresh() }
+                    } else {
+                        store.clearPrivateData()
+                    }
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {

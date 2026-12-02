@@ -6,6 +6,8 @@ struct CalendarScreen: View {
     @AppStorage("filter.category") private var categoryFilter = ""
     @State private var searchText = ""
     @State private var path = NavigationPath()
+    @State private var showInfo = false
+    @State private var showSubmit = false
 
     private struct DaySection: Identifiable {
         let id: String
@@ -19,9 +21,25 @@ struct CalendarScreen: View {
                 .navigationTitle("Flohmärkte")
                 .searchable(text: $searchText, prompt: "Name, Ort oder PLZ")
                 .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) { filterMenu }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {
+                            showInfo = true
+                        } label: {
+                            Label("Info", systemImage: "info.circle")
+                        }
+                    }
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        filterMenu
+                        Button {
+                            showSubmit = true
+                        } label: {
+                            Label("Flohmarkt eintragen", systemImage: "plus")
+                        }
+                    }
                 }
                 .refreshable { await store.refresh() }
+                .sheet(isPresented: $showInfo) { InfoScreen() }
+                .sheet(isPresented: $showSubmit) { SubmitMarketView() }
                 .navigationDestination(for: Market.self) { MarketDetailView(market: $0) }
                 #if DEBUG
                 .task(id: store.markets.count) {
@@ -38,8 +56,24 @@ struct CalendarScreen: View {
 
     @ViewBuilder
     private var content: some View {
-        if store.markets.isEmpty {
+        if store.markets.isEmpty && !store.hasLoaded {
             LoadingOrErrorView()
+        } else if store.upcoming.isEmpty {
+            ContentUnavailableView {
+                Label("Noch keine Flohmärkte", systemImage: "tag")
+            } description: {
+                if case .failed(let message) = store.status {
+                    Text(message)
+                } else {
+                    Text("Veranstalter:innen können ihren Flohmarkt hier kostenlos eintragen.")
+                }
+            } actions: {
+                Button("Flohmarkt eintragen") { showSubmit = true }
+                    .buttonStyle(.borderedProminent)
+                if case .failed = store.status {
+                    Button("Erneut versuchen") { Task { await store.refresh() } }
+                }
+            }
         } else {
             let sections = self.sections
             if sections.isEmpty {
@@ -172,11 +206,13 @@ struct DataFooter: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if let generatedAt = store.generatedAt {
-                Text("Stand: \(generatedAt.formatted(.relative(presentation: .named).locale(Day.locale)))")
+            if let lastRefresh = store.lastRefresh {
+                Text("Aktualisiert: \(lastRefresh.formatted(.relative(presentation: .named).locale(Day.locale)))")
             }
-            Text("Termine von flohmarkt.at – alle Angaben ohne Gewähr.")
-            Text("Koordinaten: © OpenStreetMap-Mitwirkende")
+            Text("Von Veranstalter:innen eingetragen – alle Angaben ohne Gewähr.")
+            if store.showsPrivateData && !store.privateMarkets.isEmpty {
+                Text("Inkl. flohmarkt.at-Daten – nur für dich sichtbar.")
+            }
         }
         .font(.caption)
         .foregroundStyle(.secondary)

@@ -7,9 +7,12 @@ options:
   developmentLanguage: de
 settings:
   base:
-    MARKETING_VERSION: "1.0.0"
+    MARKETING_VERSION: "1.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
+    # Injected by CI (TestFlight/Screenshots); empty = app runs without backend.
+    SUPABASE_URL: ""
+    SUPABASE_PUBLISHABLE_KEY: ""
 targets:
   Flohmarkt:
     type: application
@@ -31,6 +34,8 @@ targets:
           - UIInterfaceOrientationPortrait
         NSLocationWhenInUseUsageDescription: Damit die Karte die Flohmärkte in deiner Nähe zeigen und Entfernungen anzeigen kann.
         ITSAppUsesNonExemptEncryption: false
+        SupabaseURL: $(SUPABASE_URL)
+        SupabaseKey: $(SUPABASE_PUBLISHABLE_KEY)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.antalyse.flohmarkt

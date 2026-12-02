@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 45
     env:
       BUNDLE_ID: com.antalyse.flohmarkt
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
     defaults:
       run:
         working-directory: ios
@@ -32,6 +34,17 @@ jobs:
 
       - name: Install XcodeGen
         run: brew install xcodegen xcbeautify
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Supabase URL and publishable key (optional)
+        working-directory: .
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "No backend configured"; exit 0; fi
+          pip install --quiet "httpx>=0.27"
+          python backend/manage.py keys --github-env --public-only
 
       - name: Generate Xcode project
         run: xcodegen generate
@@ -61,6 +74,7 @@ jobs:
           xcodebuild build \
             -project Flohmarkt.xcodeproj -scheme Flohmarkt -configuration Debug \
             -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
+            SUPABASE_URL="${SUPABASE_URL:-}" SUPABASE_PUBLISHABLE_KEY="${SUPABASE_PUBLISHABLE_KEY:-}" \
             CODE_SIGNING_ALLOWED=NO | xcbeautify --renderer github-actions
 
       - name: Take screenshots
