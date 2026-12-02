@@ -160,6 +160,9 @@ struct SubmitMarketView: View {
         .onChange(of: draft.startDate) { _, newValue in
             if draft.endDate < newValue { draft.endDate = newValue }
         }
+        // Dates and times are Austrian local time, whatever the device's time zone.
+        .environment(\.timeZone, Day.timeZone)
+        .environment(\.locale, Day.locale)
     }
 
     @ViewBuilder
