@@ -95,6 +95,8 @@ jobs:
           shoot 2-karte 20 -initialTab map -mapDayOffset 4
           shoot 3-detail 12 -initialTab calendar -openFirstMarket YES
           shoot 4-favoriten 10 -initialTab favorites -demoFavorites YES
+          shoot 5-eintragen 10 -initialTab calendar -presentSheet submit
+          shoot 6-info 10 -initialTab calendar -presentSheet info
           ls -la "$OUT"
 
       - name: Push to screenshots branch

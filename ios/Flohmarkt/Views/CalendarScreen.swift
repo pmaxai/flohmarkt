@@ -42,6 +42,14 @@ struct CalendarScreen: View {
                 .sheet(isPresented: $showSubmit) { SubmitMarketView() }
                 .navigationDestination(for: Market.self) { MarketDetailView(market: $0) }
                 #if DEBUG
+                .onAppear {
+                    // `-presentSheet submit|info` (screenshot workflow)
+                    switch UserDefaults.standard.string(forKey: "presentSheet") {
+                    case "submit": showSubmit = true
+                    case "info": showInfo = true
+                    default: break
+                    }
+                }
                 .task(id: store.markets.count) {
                     if DemoSupport.openFirstMarket, path.isEmpty,
                        let market = DemoSupport.showcaseMarket(in: store) {
