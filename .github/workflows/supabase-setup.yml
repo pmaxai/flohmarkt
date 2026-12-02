@@ -1,0 +1,69 @@
+name: Supabase setup
+
+# Brings the Supabase project up to date: API keys, database migrations
+# (backend/migrations), auth settings and the admin account's rights.
+# Safe to run repeatedly.
+#
+# Required repository secrets:
+#   SUPABASE_ACCESS_TOKEN  personal access token (supabase.com → Account → Access Tokens)
+#   SUPABASE_PROJECT_REF   project ref (the part before .supabase.co)
+#   ADMIN_EMAIL            e-mail of the admin user created under Authentication → Users
+on:
+  push:
+    branches: [main]
+    paths: ["backend/migrations/**", "backend/manage.py", ".github/workflows/supabase-setup.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_PROJECT_REF" ]; then
+            echo "::notice::Supabase secrets are not set yet; skipping."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.check.outputs.configured == 'true'
+      - uses: actions/setup-python@v6
+        if: steps.check.outputs.configured == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install
+        if: steps.check.outputs.configured == 'true'
+        run: pip install "httpx>=0.27"
+
+      - name: Ensure publishable and secret API keys exist
+        if: steps.check.outputs.configured == 'true'
+        run: python backend/manage.py keys --create-missing
+
+      - name: Apply database migrations
+        if: steps.check.outputs.configured == 'true'
+        run: python backend/manage.py migrate
+
+      - name: Disable public sign-ups
+        if: steps.check.outputs.configured == 'true'
+        run: python backend/manage.py configure-auth
+
+      - name: Register admin
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          if [ -z "$ADMIN_EMAIL" ]; then
+            echo "::warning::ADMIN_EMAIL is not set; nobody can review submissions yet."
+          else
+            python backend/manage.py seed-admin "$ADMIN_EMAIL"
+          fi
