@@ -1,11 +1,10 @@
-# Flohmarkt dataset
+# flohmarkt.at dataset (private)
 
-`events.json` on the `data` branch is regenerated four times a day from the
-event calendar of [flohmarkt.at](https://www.flohmarkt.at/termine/) by the
-*Update dataset* workflow in [pmaxai/flohmarkt](https://github.com/pmaxai/flohmarkt).
-All information comes from flohmarkt.at and is provided without guarantee.
-
-URL: `https://raw.githubusercontent.com/pmaxai/flohmarkt/data/events.json`
+`events.json` is regenerated four times a day from the event calendar of
+[flohmarkt.at](https://www.flohmarkt.at/termine/) by the *Update dataset*
+workflow. It is for personal use only and is **not published**: it lives in the
+private Supabase storage bucket (`private/flohmarkt-at/events.json`), which only
+the admin account can read (the app shows it after the admin signs in).
 
 ## Format (schema 1)
 

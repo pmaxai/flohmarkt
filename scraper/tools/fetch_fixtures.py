@@ -1,8 +1,8 @@
 """Download a small, bounded sample of flohmarkt.at pages as parser fixtures.
 
-Runs in GitHub Actions (the development sandbox cannot reach the site).
-It saves raw HTML plus a manifest of every link found, so the parser can be
-written and tested offline against the site's real markup.
+Run locally when the parser needs updating. It saves HTML (with organiser
+names and contact data stripped) plus a manifest of every link found, so the
+parser can be written and tested offline against the site's real markup.
 
 Usage: python tools/fetch_fixtures.py OUTPUT_DIR [--max-pages 40]
 """

@@ -1,0 +1,42 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths: ["backend/**", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend-ci.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "httpx>=0.27" "pytest>=8" "ruff>=0.6"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+      - name: Access-rule tests on Postgres
+        env:
+          PGPASSWORD: postgres
+        run: |
+          P="psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q"
+          $P -c "create database t"
+          $P -d t -f tests/sql/supabase_stub.sql
+          for f in migrations/*.sql; do $P -d t -f "$f"; done
+          $P -d t -f tests/sql/test_policies.sql
