@@ -91,14 +91,20 @@ struct MarketDetailView: View {
                     }
                 }
             } footer: {
-                Text("Kontaktdaten des Veranstalters findest du auf flohmarkt.at. Alle Angaben ohne Gewähr.")
+                if market.isFromOrganizer {
+                    Text("Eingetragen vom Veranstalter. Alle Angaben ohne Gewähr.")
+                } else {
+                    Text("Quelle: flohmarkt.at – nur für dich sichtbar, nicht zur Veröffentlichung. Alle Angaben ohne Gewähr.")
+                }
             }
         }
         .navigationTitle(market.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                if let listing = market.listingURL {
+                if market.isFromOrganizer {
+                    ShareLink(item: shareText, subject: Text(market.title))
+                } else if let listing = market.listingURL {
                     ShareLink(item: listing, subject: Text(market.title), message: Text(shareText))
                 }
                 Button {

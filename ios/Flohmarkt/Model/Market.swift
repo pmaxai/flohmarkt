@@ -22,7 +22,10 @@ struct Market: Codable, Identifiable, Hashable, Sendable {
     let geoPrecision: String?
     let details: String?
     let homepage: String?
-    let url: String
+    /// Listing on flohmarkt.at (only for markets from that source).
+    let url: String?
+    /// "organizer" for approved submissions; nil / "flohmarkt.at" for the private dataset.
+    var source: String? = nil
 }
 
 extension Market {
@@ -36,7 +39,11 @@ extension Market {
         return CLLocation(latitude: lat, longitude: lon)
     }
 
-    var listingURL: URL? { URL(string: url) }
+    var listingURL: URL? { url.flatMap { URL(string: $0) } }
+
+    var isFromOrganizer: Bool { source == Market.organizerSource }
+    static let organizerSource = "organizer"
+    static let flohmarktAtSource = "flohmarkt.at"
 
     var homepageURL: URL? {
         guard let homepage, homepage.hasPrefix("http") else { return nil }

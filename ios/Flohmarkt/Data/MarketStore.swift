@@ -1,8 +1,11 @@
 import Foundation
 import Observation
 
-/// Loads the dataset: instantly from the on-device cache (or the snapshot bundled
-/// with the app), then refreshes from the network when it is stale.
+/// All markets the app shows:
+/// - approved organiser submissions (public, for everyone)
+/// - the private flohmarkt.at dataset, only while the admin is signed in
+///
+/// Both are cached on the device so the app starts instantly and works offline.
 @MainActor
 @Observable
 final class MarketStore {
@@ -13,65 +16,89 @@ final class MarketStore {
     }
 
     private(set) var markets: [Market] = []
-    /// When the data was last scraped from flohmarkt.at.
-    private(set) var generatedAt: Date?
+    private(set) var communityMarkets: [Market] = []
+    private(set) var privateMarkets: [Market] = []
+    /// When the flohmarkt.at dataset was last scraped (admin only).
+    private(set) var privateGeneratedAt: Date?
+    private(set) var lastRefresh: Date?
     private(set) var status: Status = .idle
+    /// True once data came from the cache or the server (even if empty).
+    private(set) var hasLoaded = false
 
-    nonisolated static let defaultSources: [URL] = [
-        URL(string: "https://raw.githubusercontent.com/pmaxai/flohmarkt/data/events.json")!,
-    ]
-    static let staleAfter: TimeInterval = 30 * 60
+    /// Admin preference: include the flohmarkt.at data when signed in.
+    private(set) var showsPrivateData = true
 
-    @ObservationIgnored private let sources: [URL]
-    @ObservationIgnored private let cacheURL: URL
-    @ObservationIgnored private let session: URLSession
-    @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private var lastCheck: Date?
-
-    private enum Keys {
-        static let etag = "dataset.etag"
-        static let lastCheck = "dataset.lastCheck"
+    func setShowsPrivateData(_ value: Bool) {
+        showsPrivateData = value
+        defaults.set(value, forKey: Keys.showsPrivate)
+        rebuild()
     }
 
+    @ObservationIgnored let backend: SupabaseClient?
+    /// Supplies the admin's access token; nil when nobody is signed in.
+    @ObservationIgnored var adminToken: () async -> String? = { nil }
+    @ObservationIgnored private let directory: URL
+    @ObservationIgnored private let defaults: UserDefaults
+
+    static let staleAfter: TimeInterval = 10 * 60
+
+    private enum Keys {
+        static let lastRefresh = "markets.lastRefresh"
+        static let showsPrivate = "markets.showsPrivate"
+    }
+
+    private var communityCacheURL: URL { directory.appendingPathComponent("community.json") }
+    private var privateCacheURL: URL { directory.appendingPathComponent("flohmarkt-at.json") }
+
+    var isConfigured: Bool { backend != nil }
+
     init(
-        sources: [URL] = MarketStore.defaultSources,
+        backend: SupabaseClient?,
         cacheDirectory: URL? = nil,
-        session: URLSession = .shared,
-        defaults: UserDefaults = .standard,
-        bundle: Bundle = .main
+        defaults: UserDefaults = .standard
     ) {
-        self.sources = sources
-        self.session = session
+        self.backend = backend
         self.defaults = defaults
-        let directory = cacheDirectory
+        showsPrivateData = defaults.object(forKey: Keys.showsPrivate) as? Bool ?? true
+        directory = cacheDirectory
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        cacheURL = directory.appendingPathComponent("events.json")
-        lastCheck = defaults.object(forKey: Keys.lastCheck) as? Date
-        loadCached(bundle: bundle)
+        lastRefresh = defaults.object(forKey: Keys.lastRefresh) as? Date
+        loadCaches()
     }
 
     // MARK: Loading
 
-    private func loadCached(bundle: Bundle) {
-        if let data = try? Data(contentsOf: cacheURL), let dataset = try? Dataset.decode(data) {
-            apply(dataset)
-        } else if let url = bundle.url(forResource: "seed-events", withExtension: "json"),
-                  let data = try? Data(contentsOf: url),
-                  let dataset = try? Dataset.decode(data) {
-            apply(dataset)
+    private func loadCaches() {
+        if let data = try? Data(contentsOf: communityCacheURL),
+           let cached = try? JSONDecoder().decode([Market].self, from: data) {
+            communityMarkets = cached
+            hasLoaded = true
         }
+        if let data = try? Data(contentsOf: privateCacheURL), let dataset = try? Dataset.decode(data) {
+            applyPrivate(dataset)
+        }
+        rebuild()
     }
 
-    private func apply(_ dataset: Dataset) {
-        markets = dataset.markets.sorted {
+    private func applyPrivate(_ dataset: Dataset) {
+        privateMarkets = dataset.markets.map { market in
+            var market = market
+            market.source = Market.flohmarktAtSource
+            return market
+        }
+        privateGeneratedAt = dataset.generatedAt
+    }
+
+    private func rebuild() {
+        let all = communityMarkets + (showsPrivateData ? privateMarkets : [])
+        markets = all.sorted {
             ($0.startDate, $0.startTime ?? "99", $0.title) < ($1.startDate, $1.startTime ?? "99", $1.title)
         }
-        generatedAt = dataset.generatedAt
     }
 
     func refreshIfStale() async {
-        if let lastCheck, Date().timeIntervalSince(lastCheck) < Self.staleAfter, !markets.isEmpty {
+        if let lastRefresh, Date().timeIntervalSince(lastRefresh) < Self.staleAfter, hasLoaded {
             return
         }
         await refresh()
@@ -79,45 +106,61 @@ final class MarketStore {
 
     func refresh() async {
         guard status != .loading else { return }
+        guard let backend else {
+            hasLoaded = true
+            status = .failed("Die App ist nicht mit dem Server verbunden.")
+            return
+        }
         status = .loading
-        var lastError: Error?
-        for source in sources {
+        var problems: [String] = []
+
+        do {
+            let rows = try await backend.fetchPublicMarkets()
+            communityMarkets = rows.map(\.market)
+            if let data = try? JSONEncoder().encode(communityMarkets) {
+                try? data.write(to: communityCacheURL, options: .atomic)
+            }
+            lastRefresh = Date()
+            defaults.set(lastRefresh, forKey: Keys.lastRefresh)
+        } catch {
+            problems.append(markets.isEmpty
+                ? "Die Termine konnten nicht geladen werden. Bitte prüfe deine Internetverbindung."
+                : "Aktualisierung fehlgeschlagen – du siehst die zuletzt geladenen Termine.")
+        }
+
+        if let token = await adminToken() {
             do {
-                try await fetch(from: source)
-                lastCheck = Date()
-                defaults.set(lastCheck, forKey: Keys.lastCheck)
-                status = .idle
-                return
+                let data = try await backend.downloadPrivateDataset(token: token)
+                let dataset = try Dataset.decode(data)
+                applyPrivate(dataset)
+                try? data.write(to: privateCacheURL, options: .atomic)
+            } catch let error as SupabaseError where error.isNotFound {
+                // No flohmarkt.at data stored yet.
             } catch {
-                lastError = error
+                problems.append("flohmarkt.at-Daten konnten nicht geladen werden.")
             }
         }
-        status = .failed(
-            markets.isEmpty
-                ? "Die Termine konnten nicht geladen werden. Bitte prüfe deine Internetverbindung."
-                : "Aktualisierung fehlgeschlagen – du siehst die zuletzt geladenen Termine."
-        )
-        _ = lastError
+
+        hasLoaded = true
+        rebuild()
+        status = problems.isEmpty ? .idle : .failed(problems.joined(separator: " "))
     }
 
-    private func fetch(from source: URL) async throws {
-        var request = URLRequest(url: source, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-        if !markets.isEmpty, let etag = defaults.string(forKey: Keys.etag) {
-            request.setValue(etag, forHTTPHeaderField: "If-None-Match")
+    /// Called when the admin signs out: the private data must not stay on screen or disk.
+    func clearPrivateData() {
+        privateMarkets = []
+        privateGeneratedAt = nil
+        try? FileManager.default.removeItem(at: privateCacheURL)
+        rebuild()
+    }
+
+    // MARK: Submissions
+
+    func submit(_ payload: SubmissionPayload) async throws {
+        guard let backend else {
+            throw SupabaseError(status: 0, message: "Die App ist nicht mit dem Server verbunden.")
         }
-        let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
-        switch http.statusCode {
-        case 304:
-            return
-        case 200..<300:
-            let dataset = try Dataset.decode(data)
-            apply(dataset)
-            try? data.write(to: cacheURL, options: .atomic)
-            defaults.set(http.value(forHTTPHeaderField: "ETag"), forKey: Keys.etag)
-        default:
-            throw URLError(.badServerResponse)
-        }
+        try await backend.submit(payload)
     }
 
     // MARK: Queries

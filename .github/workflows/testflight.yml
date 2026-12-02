@@ -7,6 +7,8 @@ name: TestFlight
 #   ASC_KEY_ID         App Store Connect API key ID
 #   ASC_ISSUER_ID      App Store Connect API issuer ID
 #   ASC_PRIVATE_KEY    contents of the AuthKey_XXXX.p8 file (plain text or base64)
+#   SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF   to inject the backend URL and
+#                      publishable key into the build (see docs/backend.md)
 #
 # The API key needs the "Admin" role so Xcode can use cloud-managed
 # distribution signing; no certificates or profiles have to be stored here.
@@ -32,6 +34,8 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       BUILD_NUMBER: ${{ github.run_number }}
     defaults:
       run:
@@ -41,7 +45,7 @@ jobs:
         working-directory: .
         run: |
           missing=0
-          for name in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+          for name in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF; do
             if [ -z "${!name}" ]; then echo "::error::Repository secret for $name is not set"; missing=1; fi
           done
           exit $missing
@@ -54,11 +58,15 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen xcbeautify
 
-      - name: Bundle the current dataset for offline first launch
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Supabase URL and publishable key
+        working-directory: .
         run: |
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/pmaxai/flohmarkt/data/events.json \
-            -o Flohmarkt/Resources/seed-events.json \
-            || echo "::warning::Could not download the dataset; building without a seed"
+          pip install --quiet "httpx>=0.27"
+          python backend/manage.py keys --github-env --public-only
 
       - name: Generate Xcode project
         run: xcodegen generate
@@ -84,6 +92,8 @@ jobs:
             -archivePath "$RUNNER_TEMP/Flohmarkt.xcarchive" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            SUPABASE_URL="$SUPABASE_URL" \
+            SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
             CODE_SIGNING_ALLOWED=NO \
             | xcbeautify --renderer github-actions
 
