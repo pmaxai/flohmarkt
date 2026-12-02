@@ -154,6 +154,13 @@
 "state": "Oberösterreich",
 "ts": "2026-12-01T19:18:18+00:00"
 },
+"addr|bahnhofstrasse 40|6890|lustenau": {
+"lat": 47.444229,
+"lon": 9.660712,
+"precision": "address",
+"state": "Vorarlberg",
+"ts": "2026-12-02T16:55:50+00:00"
+},
 "addr|bahnstrasse 18|2225|zistersdorf": {
 "lat": 48.545071,
 "lon": 16.769101,
@@ -494,6 +501,13 @@
 "state": "Oberösterreich",
 "ts": "2026-12-01T19:22:24+00:00"
 },
+"addr|goldschlagstrasse 99|1150|wien": {
+"lat": 48.193959,
+"lon": 16.317849,
+"precision": "address",
+"state": null,
+"ts": "2026-12-02T16:55:52+00:00"
+},
 "addr|grazerstrasse 2|8403|lebring": {
 "lat": 46.858487,
 "lon": 15.535525,
@@ -631,6 +645,13 @@
 "precision": "address",
 "state": "Oberösterreich",
 "ts": "2026-12-01T19:21:38+00:00"
+},
+"addr|hauptstrasse 90|8793|trofaiach": {
+"lat": 47.428029,
+"lon": 15.008933,
+"precision": "address",
+"state": "Steiermark",
+"ts": "2026-12-02T16:55:49+00:00"
 },
 "addr|hauptstrasse 93a|8786|rottenmann": {
 "lat": 47.52459,
@@ -1515,6 +1536,13 @@
 "state": "Niederösterreich",
 "ts": "2026-12-01T19:21:38+00:00"
 },
+"addr|spieldorferstrasse 65|4653|eberstalzell": {
+"lat": 48.029294,
+"lon": 13.985968,
+"precision": "address",
+"state": "Oberösterreich",
+"ts": "2026-12-02T16:55:48+00:00"
+},
 "addr|spinnerei 12|6845|hohenems": {
 "lat": 47.353238,
 "lon": 9.66607,
@@ -1761,6 +1789,13 @@
 "precision": "address",
 "state": null,
 "ts": "2026-12-01T19:17:54+00:00"
+},
+"addr|währinger strasse 138|1180|wien": {
+"lat": 48.227191,
+"lon": 16.33999,
+"precision": "address",
+"state": null,
+"ts": "2026-12-02T16:55:51+00:00"
 },
 "addr|zeughausgasse 1|6020|innsbruck": {
 "lat": 47.270758,
