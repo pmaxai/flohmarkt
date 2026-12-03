@@ -156,3 +156,31 @@ def test_export_public_only(tmp_path, monkeypatch, capsys):
     assert "::add-mask::sb_secret_s" in capsys.readouterr().out
     text = env.read_text()
     assert "SUPABASE_PUBLISHABLE_KEY=sb_publishable_p" in text and "SECRET" not in text
+
+
+class ScopedProject(FakeProject):
+    """Token without API-key write and Auth config permissions."""
+
+    def handler(self, request):
+        if request.method in ("POST", "PATCH") and (
+            request.url.path.endswith("/api-keys") or request.url.path.endswith("/config/auth")
+        ):
+            return httpx.Response(403, json={"missing_permissions": ["denied"]})
+        return super().handler(request)
+
+
+def test_scoped_token_without_auth_config_permission():
+    assert manage.configure_auth(ScopedProject().api()) is False
+    assert manage.configure_auth(FakeProject().api()) is True
+
+
+def test_scoped_token_cannot_create_keys_gives_clear_error():
+    with pytest.raises(manage.ManagementError, match="Project Settings"):
+        manage.project_keys(ScopedProject(keys=[]).api(), create_missing=True)
+    # existing keys need no write permission
+    keys = [
+        {"type": "publishable", "name": "default", "api_key": "sb_publishable_a"},
+        {"type": "secret", "name": "default", "api_key": "sb_secret_a"},
+    ]
+    resolved = manage.project_keys(ScopedProject(keys=keys).api(), create_missing=True)
+    assert resolved.secret == "sb_secret_a"
