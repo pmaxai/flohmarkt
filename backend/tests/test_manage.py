@@ -257,3 +257,18 @@ def test_smoke_test_detects_leaking_pending_entries():
     with pytest.raises(manage.ManagementError, match="not public"):
         manage.smoke_test(*make_live(project))
     assert project.rows == {}  # cleaned up even on failure
+
+
+def test_status_reports_counts_only():
+    project = FakeProject()
+    original = project.handler
+
+    def handler(request):
+        if request.url.path.endswith("/database/query"):
+            return httpx.Response(201, json=[{"pending": 1, "auth_users": 2}])
+        return original(request)
+
+    project.handler = handler
+    assert manage.status(project.api()) == {"pending": 1, "auth_users": 2}
+    # only aggregate counts are selected, never personal columns
+    assert "select u.email" not in manage.STATUS_SQL and "organizer_" not in manage.STATUS_SQL
