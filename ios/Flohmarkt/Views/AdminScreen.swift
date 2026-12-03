@@ -187,6 +187,12 @@ struct AdminScreen: View {
     }
 
     private func load() async {
+        #if DEBUG
+        if DemoSupport.isDemoAdmin {
+            submissions = DemoSupport.demoSubmissions.filter { $0.status == filter.rawValue }
+            return
+        }
+        #endif
         guard let backend = auth.backend else { return }
         guard let token = await auth.validAccessToken() else {
             loadError = "Bitte erneut anmelden."

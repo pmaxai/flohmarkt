@@ -55,15 +55,29 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.antalyse.flohmarkt.tests
         GENERATE_INFOPLIST_FILE: YES
+  FlohmarktUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FlohmarktUITests
+    dependencies:
+      - target: Flohmarkt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.antalyse.flohmarkt.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Flohmarkt
 schemes:
   Flohmarkt:
     build:
       targets:
         Flohmarkt: all
         FlohmarktTests: [test]
+        FlohmarktUITests: [test]
     test:
       config: Debug
       targets:
         - FlohmarktTests
+        - FlohmarktUITests
     archive:
       config: Release
