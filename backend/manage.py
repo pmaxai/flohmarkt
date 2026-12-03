@@ -10,6 +10,8 @@ Commands
   configure-auth        disable public sign-ups (only the admin account exists)
   seed-admin EMAIL      allow EMAIL to review submissions and read private data
   cleanup               delete rejected and long-past submissions (data minimisation)
+  smoke-test            check the access rules on the live project as an anonymous app
+                        user (submits a test entry, verifies visibility, deletes it)
 """
 
 from __future__ import annotations
@@ -18,8 +20,11 @@ import argparse
 import os
 import re
 import sys
+import uuid
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -170,6 +175,92 @@ def cleanup(api: ManagementAPI) -> int:
     return int(rows[0]["deleted"]) if rows else 0
 
 
+SMOKE_EMAIL = "smoke-test@flohmarkt.invalid"
+
+
+def project_client(keys: ProjectKeys, client: httpx.Client | None = None) -> httpx.Client:
+    """Client for the project's own APIs, authenticated like the app (publishable key)."""
+    client = client or httpx.Client(timeout=60)
+    client.base_url = keys.url
+    client.headers["apikey"] = keys.publishable
+    if not keys.publishable.startswith("sb_"):
+        client.headers["Authorization"] = f"Bearer {keys.publishable}"
+    return client
+
+
+def smoke_test(api: ManagementAPI, app: httpx.Client) -> list[str]:
+    """Verify the live access rules from the app's point of view. Raises on the first failure."""
+    passed: list[str] = []
+
+    def check(condition: bool, what: str) -> None:
+        if not condition:
+            raise ManagementError(f"smoke test failed: {what}")
+        passed.append(what)
+
+    delete = "delete from public.submissions where organizer_email = $1"
+    api.query(delete, [SMOKE_EMAIL])
+    day = (datetime.now(ZoneInfo("Europe/Vienna")).date() + timedelta(days=30)).isoformat()
+    body = {
+        "title": f"Smoke test {uuid.uuid4().hex[:8]}",
+        "category": "Flohmarkt",
+        "start_date": day,
+        "end_date": day,
+        "street": "Teststraße 1",
+        "postal_code": "1010",
+        "city": "Wien",
+        "organizer_name": "Smoke Test",
+        "organizer_email": SMOKE_EMAIL,
+    }
+    minimal = {"Prefer": "return=minimal"}
+    try:
+        r = app.post("/rest/v1/submissions", json=body, headers=minimal)
+        check(r.status_code == 201, f"anonymous submission accepted (HTTP {r.status_code})")
+
+        rows = api.query(
+            "select id::text as id, status from public.submissions where organizer_email = $1",
+            [SMOKE_EMAIL],
+        )
+        check(len(rows) == 1 and rows[0]["status"] == "pending", "submission stored as pending")
+        sid = rows[0]["id"]
+
+        r = app.get("/rest/v1/public_markets", params={"select": "id", "id": f"eq.{sid}"})
+        check(r.status_code == 200 and r.json() == [], "pending submission is not public")
+
+        r = app.get("/rest/v1/submissions", params={"select": "organizer_email", "limit": "1"})
+        check(r.status_code in (401, 403), f"organiser contact not readable (HTTP {r.status_code})")
+
+        r = app.post("/rest/v1/submissions", json=body | {"status": "approved"}, headers=minimal)
+        check(r.status_code in (400, 401, 403), f"status cannot be set (HTTP {r.status_code})")
+
+        r = app.patch(
+            "/rest/v1/submissions",
+            params={"id": f"eq.{sid}"},
+            json={"status": "approved"},
+            headers=minimal,
+        )
+        still_pending = api.query(
+            "select status from public.submissions where id = $1::uuid", [sid]
+        )
+        check(
+            still_pending and still_pending[0]["status"] == "pending",
+            f"anonymous users cannot approve (HTTP {r.status_code})",
+        )
+
+        api.query("update public.submissions set status = 'approved' where id = $1::uuid", [sid])
+        r = app.get("/rest/v1/public_markets", params={"select": "*", "id": f"eq.{sid}"})
+        rows = r.json() if r.status_code == 200 else []
+        check(
+            len(rows) == 1 and "organizer_email" not in rows[0] and "organizer_name" not in rows[0],
+            "approved submission is public, without contact data",
+        )
+
+        r = app.get("/storage/v1/object/authenticated/private/flohmarkt-at/events.json")
+        check(r.status_code >= 400, f"private dataset not readable (HTTP {r.status_code})")
+    finally:
+        api.query(delete, [SMOKE_EMAIL])
+    return passed
+
+
 def export_github_env(keys: ProjectKeys, *, public_only: bool = False) -> None:
     """Mask the keys in the log and hand them to later steps of the job."""
     for value in (keys.publishable, keys.secret):
@@ -198,6 +289,7 @@ def main(argv: list[str] | None = None) -> int:
     seed = sub.add_parser("seed-admin")
     seed.add_argument("email")
     sub.add_parser("cleanup")
+    sub.add_parser("smoke-test")
     args = ap.parse_args(argv)
 
     api = ManagementAPI(
@@ -226,6 +318,10 @@ def main(argv: list[str] | None = None) -> int:
         print("Admin registered")
     elif args.command == "cleanup":
         print(f"Deleted {cleanup(api)} old submissions")
+    elif args.command == "smoke-test":
+        keys = project_keys(api)
+        for line in smoke_test(api, project_client(keys)):
+            print(f"✓ {line}")
     return 0
 
 

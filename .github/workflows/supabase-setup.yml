@@ -67,3 +67,7 @@ jobs:
           else
             python backend/manage.py seed-admin "$ADMIN_EMAIL"
           fi
+
+      - name: Verify access rules on the live project
+        if: steps.check.outputs.configured == 'true'
+        run: python backend/manage.py smoke-test

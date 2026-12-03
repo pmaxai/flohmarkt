@@ -184,3 +184,76 @@ def test_scoped_token_cannot_create_keys_gives_clear_error():
     ]
     resolved = manage.project_keys(ScopedProject(keys=keys).api(), create_missing=True)
     assert resolved.secret == "sb_secret_a"
+
+
+class LiveProject:
+    """Simulates the project's REST API and SQL endpoint for the smoke test."""
+
+    def __init__(self, leak_pending=False):
+        self.leak_pending = leak_pending
+        self.rows: dict[str, dict] = {}
+
+    def management(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        sql, params = body["query"], body.get("parameters", [])
+        if sql.startswith("delete"):
+            self.rows = {k: v for k, v in self.rows.items() if v["email"] != params[0]}
+            return httpx.Response(201, json=[])
+        if sql.startswith("select id::text"):
+            return httpx.Response(
+                201, json=[{"id": k, "status": v["status"]} for k, v in self.rows.items()]
+            )
+        if sql.startswith("select status"):
+            return httpx.Response(201, json=[{"status": self.rows[params[0]]["status"]}])
+        if sql.startswith("update"):
+            self.rows[params[0]]["status"] = "approved"
+            return httpx.Response(201, json=[])
+        return httpx.Response(400)
+
+    def app(self, request: httpx.Request) -> httpx.Response:
+        assert request.headers["apikey"] == "sb_publishable_p"
+        path = request.url.path
+        if path == "/rest/v1/submissions" and request.method == "POST":
+            body = json.loads(request.content)
+            if "status" in body:
+                return httpx.Response(401, json={"code": "42501"})
+            self.rows[f"id{len(self.rows)}"] = {
+                "status": "pending",
+                "email": body["organizer_email"],
+            }
+            return httpx.Response(201)
+        if path == "/rest/v1/submissions" and request.method == "PATCH":
+            return httpx.Response(204)  # RLS: silently matches no rows
+        if path == "/rest/v1/submissions":
+            return httpx.Response(401, json={"code": "42501"})
+        if path == "/rest/v1/public_markets":
+            sid = request.url.params["id"].removeprefix("eq.")
+            row = self.rows.get(sid)
+            visible = row and (row["status"] == "approved" or self.leak_pending)
+            return httpx.Response(200, json=[{"id": sid, "title": "x"}] if visible else [])
+        return httpx.Response(400, json={"error": "not_found"})
+
+
+def make_live(project):
+    api = manage.ManagementAPI(
+        "sbp_token",
+        "abcref",
+        client=httpx.Client(transport=httpx.MockTransport(project.management)),
+    )
+    keys = manage.ProjectKeys("https://abcref.supabase.co", "sb_publishable_p", "sb_secret_s")
+    app = manage.project_client(keys, httpx.Client(transport=httpx.MockTransport(project.app)))
+    return api, app
+
+
+def test_smoke_test_passes_and_cleans_up():
+    project = LiveProject()
+    passed = manage.smoke_test(*make_live(project))
+    assert len(passed) == 8
+    assert project.rows == {}
+
+
+def test_smoke_test_detects_leaking_pending_entries():
+    project = LiveProject(leak_pending=True)
+    with pytest.raises(manage.ManagementError, match="not public"):
+        manage.smoke_test(*make_live(project))
+    assert project.rows == {}  # cleaned up even on failure
