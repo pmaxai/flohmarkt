@@ -26,9 +26,18 @@ The rules are tested against Postgres on every change
 
 1. Create a project on supabase.com (region *Central EU (Frankfurt)*).
 2. Authentication → Users → *Add user* → create your admin login (auto-confirm).
-3. Account → Access Tokens → generate a token (limit it to the project if offered).
-4. Repository secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `ADMIN_EMAIL`.
-5. Run *Actions → Supabase setup* (also runs automatically when migrations change).
+3. Account → Access Tokens → generate a scoped token: resource = only this
+   project; permissions = **Database** (read and write), **API keys** (read),
+   **API key secrets** (read); everything else *No access*.
+4. Authentication → Sign In / Providers → turn off *Allow new users to sign up*
+   (the token above is deliberately not allowed to change auth settings).
+5. Repository secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `ADMIN_EMAIL`.
+6. Run *Actions → Supabase setup* (also runs automatically when migrations change).
+
+What the permissions are used for: *Database* applies migrations, registers the
+admin and deletes old submissions; *API keys* + *API key secrets* let workflows
+read the publishable key (app builds) and the secret key (scraper upload to the
+private bucket).
 
 `backend/manage.py` (Management API) creates the API keys if needed, applies
 `backend/migrations/*.sql`, disables sign-ups and registers the admin. App

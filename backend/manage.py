@@ -90,10 +90,18 @@ def project_keys(api: ManagementAPI, *, create_missing: bool = False) -> Project
     publishable = _find(keys, key_type="publishable")
     secret = _find(keys, key_type="secret")
     if create_missing and (publishable is None or secret is None):
-        if publishable is None:
-            api.create_api_key("publishable", "default")
-        if secret is None:
-            api.create_api_key("secret", "default")
+        try:
+            if publishable is None:
+                api.create_api_key("publishable", "default")
+            if secret is None:
+                api.create_api_key("secret", "default")
+        except ManagementError as exc:
+            if "HTTP 403" not in str(exc):
+                raise
+            raise ManagementError(
+                "The project has no publishable/secret API keys and this token may not create "
+                "them. Create them in Supabase → Project Settings → API Keys, then rerun."
+            ) from exc
         keys = api.api_keys()
         publishable = _find(keys, key_type="publishable")
         secret = _find(keys, key_type="secret")
@@ -128,8 +136,15 @@ def migrate(api: ManagementAPI, directory: Path = MIGRATIONS_DIR) -> list[str]:
     return done
 
 
-def configure_auth(api: ManagementAPI) -> None:
-    api.update_auth_config({"disable_signup": True})
+def configure_auth(api: ManagementAPI) -> bool:
+    """Disable public sign-ups. Returns False if the token lacks the Auth config permission."""
+    try:
+        api.update_auth_config({"disable_signup": True})
+    except ManagementError as exc:
+        if "HTTP 403" in str(exc):
+            return False
+        raise
+    return True
 
 
 def seed_admin(api: ManagementAPI, email: str) -> None:
@@ -199,8 +214,13 @@ def main(argv: list[str] | None = None) -> int:
         done = migrate(api)
         print("Applied: " + (", ".join(done) if done else "nothing new"))
     elif args.command == "configure-auth":
-        configure_auth(api)
-        print("Public sign-ups disabled")
+        if configure_auth(api):
+            print("Public sign-ups disabled")
+        else:
+            print(
+                "::notice::Token has no Auth config permission. Make sure sign-ups are off in "
+                "Supabase → Authentication → Sign In / Providers → Allow new users to sign up."
+            )
     elif args.command == "seed-admin":
         seed_admin(api, args.email)
         print("Admin registered")
