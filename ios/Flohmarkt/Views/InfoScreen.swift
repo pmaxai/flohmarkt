@@ -7,6 +7,14 @@ struct InfoScreen: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showSubmit = false
+    /// "Verwaltung" stays hidden unless signed in, or unlocked by tapping the
+    /// version 10 times (only while this screen is open).
+    @State private var versionTaps = 0
+    @State private var adminUnlocked = false
+
+    private static let tapsToUnlock = 10
+
+    private var showsAdminSection: Bool { auth.isSignedIn || adminUnlocked }
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -46,19 +54,31 @@ struct InfoScreen: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Section {
-                    NavigationLink {
-                        AdminScreen()
-                    } label: {
-                        Label(auth.isSignedIn ? "Einreichungen prüfen" : "Anmelden",
-                              systemImage: auth.isSignedIn ? "checklist" : "person.badge.key")
+                if showsAdminSection {
+                    Section {
+                        NavigationLink {
+                            AdminScreen()
+                        } label: {
+                            Label(auth.isSignedIn ? "Einreichungen prüfen" : "Anmelden",
+                                  systemImage: auth.isSignedIn ? "checklist" : "person.badge.key")
+                        }
+                    } header: {
+                        Text("Verwaltung")
                     }
-                } header: {
-                    Text("Verwaltung")
                 }
 
                 Section {
                     LabeledContent("Version", value: version)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            guard !adminUnlocked else { return }
+                            versionTaps += 1
+                            if versionTaps >= Self.tapsToUnlock {
+                                withAnimation { adminUnlocked = true }
+                            }
+                        }
+                        .sensoryFeedback(.success, trigger: adminUnlocked)
+                        .accessibilityIdentifier("versionRow")
                 }
             }
             .navigationTitle("Info")

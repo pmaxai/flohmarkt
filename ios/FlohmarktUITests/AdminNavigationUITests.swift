@@ -15,6 +15,29 @@ final class AdminNavigationUITests: XCTestCase {
             .firstMatch
     }
 
+    func testAdminSectionIsHiddenUntilVersionIsTappedTenTimes() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-initialTab", "calendar"]
+        app.launch()
+
+        app.buttons["Info"].tap()
+        let version = app.descendants(matching: .any)["versionRow"]
+        XCTAssertTrue(version.waitForExistence(timeout: 5))
+        let signIn = app.buttons["Anmelden"]
+        XCTAssertFalse(signIn.exists, "Verwaltung must be hidden by default")
+
+        for _ in 0..<9 { version.tap() }
+        XCTAssertFalse(signIn.exists, "nine taps must not unlock it")
+        version.tap()
+        XCTAssertTrue(signIn.waitForExistence(timeout: 3), "ten taps unlock Verwaltung")
+
+        // Closing and reopening Info hides it again.
+        app.buttons["Fertig"].tap()
+        app.buttons["Info"].tap()
+        XCTAssertTrue(version.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Anmelden"].exists, "hidden again after reopening")
+    }
+
     func testOpeningASubmissionShowsAndKeepsTheReviewScreen() {
         let app = XCUIApplication()
         app.launchArguments = ["-demoAdmin", "YES", "-initialTab", "calendar"]
