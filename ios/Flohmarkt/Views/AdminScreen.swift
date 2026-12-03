@@ -29,12 +29,6 @@ struct AdminScreen: View {
             }
         }
         .navigationTitle("Verwaltung")
-        .navigationDestination(for: Submission.self) { submission in
-            SubmissionReviewView(submission: submission) {
-                await load()
-                await store.refresh()
-            }
-        }
     }
 
     // MARK: Sign in
@@ -133,7 +127,15 @@ struct AdminScreen: View {
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(submissions) { submission in
-                        NavigationLink(value: submission) {
+                        // A view-based link like the one that opened this screen:
+                        // mixing it with value-based links made the review screen
+                        // pop straight back.
+                        NavigationLink {
+                            SubmissionReviewView(submission: submission) {
+                                await load()
+                                await store.refresh()
+                            }
+                        } label: {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(submission.title).font(.headline)
                                 Text(submission.market.dateText)
@@ -187,6 +189,12 @@ struct AdminScreen: View {
     }
 
     private func load() async {
+        #if DEBUG
+        if DemoSupport.isDemoAdmin {
+            submissions = DemoSupport.demoSubmissions.filter { $0.status == filter.rawValue }
+            return
+        }
+        #endif
         guard let backend = auth.backend else { return }
         guard let token = await auth.validAccessToken() else {
             loadError = "Bitte erneut anmelden."

@@ -10,11 +10,18 @@ struct FlohmarktApp: App {
 
     init() {
         let backend = BackendConfig.current.map { SupabaseClient(config: $0) }
-        let auth = AuthStore(backend: backend)
+        let auth = Self.makeAuth(backend: backend)
         let store = MarketStore(backend: backend)
         store.adminToken = { await auth.adminAccessToken() }
         _auth = State(initialValue: auth)
         _store = State(initialValue: store)
+    }
+
+    private static func makeAuth(backend: SupabaseClient?) -> AuthStore {
+        #if DEBUG
+        if DemoSupport.isDemoAdmin { return DemoSupport.makeDemoAuth() }
+        #endif
+        return AuthStore(backend: backend)
     }
 
     var body: some Scene {
@@ -78,6 +85,42 @@ struct RootView: View {
 @MainActor
 enum DemoSupport {
     static var openFirstMarket: Bool { UserDefaults.standard.bool(forKey: "openFirstMarket") }
+
+    // MARK: Offline admin for UI tests (`-demoAdmin YES`)
+
+    static var isDemoAdmin: Bool { UserDefaults.standard.bool(forKey: "demoAdmin") }
+
+    private struct DemoSessionStorage: SessionStorage {
+        func load() -> AuthSession? {
+            AuthSession(accessToken: "demo", refreshToken: "demo", expiresAt: .distantFuture,
+                        email: "admin@example.org")
+        }
+        func save(_ session: AuthSession?) {}
+    }
+
+    static func makeDemoAuth() -> AuthStore {
+        let auth = AuthStore(backend: nil, storage: DemoSessionStorage())
+        auth.markAsAdminForDemo()
+        return auth
+    }
+
+    static let demoSubmissions: [Submission] = {
+        let json = """
+        [{"id": "00000000-0000-0000-0000-000000000001", "status": "pending",
+          "created_at": "2026-12-03T10:00:00+00:00", "title": "Hofflohmarkt Neubau",
+          "category": "Haus- & Wohnungsflohmarkt", "start_date": "2026-12-12", "end_date": "2026-12-12",
+          "start_time": "09:00:00", "end_time": "14:00:00", "street": "Neubaugasse 1",
+          "postal_code": "1070", "city": "Wien", "state": "Wien", "lat": 48.2, "lon": 16.35,
+          "details": "Bücher, Geschirr und Kinderkleidung.", "homepage": null,
+          "organizer_name": "Max Muster", "organizer_email": "max@example.org", "review_note": null},
+         {"id": "00000000-0000-0000-0000-000000000002", "status": "pending",
+          "created_at": "2026-12-03T10:05:00+00:00", "title": "Pfarrflohmarkt Mödling",
+          "category": "Benefiz-, Vereins- & Pfarrflohmarkt", "start_date": "2026-12-13",
+          "end_date": "2026-12-13", "street": "Kirchengasse 2", "postal_code": "2340",
+          "city": "Mödling", "organizer_name": "Pfarre", "organizer_email": "pfarre@example.org"}]
+        """
+        return (try? SupabaseClient.decoder.decode([Submission].self, from: Data(json.utf8))) ?? []
+    }()
 
     /// A representative market: located, described, coming up soon.
     static func showcaseMarket(in store: MarketStore) -> Market? {

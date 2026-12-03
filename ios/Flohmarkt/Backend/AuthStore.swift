@@ -69,6 +69,11 @@ final class AuthStore {
         _ = await checkAdmin()
     }
 
+    #if DEBUG
+    /// UI tests only (`-demoAdmin YES`): an offline admin session.
+    func markAsAdminForDemo() { isAdmin = true }
+    #endif
+
     /// Asks the server once per session whether this account is an admin.
     func checkAdmin() async -> Bool {
         if let isAdmin { return isAdmin }
