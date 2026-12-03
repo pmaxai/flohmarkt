@@ -17,10 +17,15 @@ struct AdminScreen: View {
 
     var body: some View {
         Group {
-            if auth.isSignedIn {
-                reviewList
-            } else {
+            if !auth.isSignedIn {
                 signInForm
+            } else if auth.isAdmin == true {
+                reviewList
+            } else if auth.isAdmin == false {
+                noRightsView
+            } else {
+                ProgressView("Berechtigung wird geprüft …")
+                    .task { _ = await auth.checkAdmin() }
             }
         }
         .navigationTitle("Verwaltung")
@@ -83,6 +88,22 @@ struct AdminScreen: View {
             signInError = "E-Mail oder Passwort ist falsch."
         } catch {
             signInError = (error as? LocalizedError)?.errorDescription ?? "Anmeldung fehlgeschlagen."
+        }
+    }
+
+    private var noRightsView: some View {
+        ContentUnavailableView {
+            Label("Keine Verwaltungsrechte", systemImage: "person.crop.circle.badge.xmark")
+        } description: {
+            Text("Das Konto \(auth.email ?? "") darf keine Einreichungen prüfen. Melde dich mit dem Verwaltungskonto an.")
+        } actions: {
+            Button("Abmelden") {
+                Task {
+                    await auth.signOut()
+                    store.clearPrivateData()
+                }
+            }
+            .buttonStyle(.borderedProminent)
         }
     }
 

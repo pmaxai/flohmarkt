@@ -121,13 +121,15 @@ def test_real_migration_files_are_well_formed():
     assert "organizer_email" not in anon_select and "organizer_name" not in anon_select
 
 
-def test_seed_admin_uses_query_parameters():
+def test_seed_admin_syncs_the_admin_list():
     project = FakeProject()
-    manage.seed_admin(project.api(), "  Max@Example.ORG ")
-    q = project.queries[-1]
-    assert "$1" in q["query"] and q["parameters"] == ["max@example.org"]
-    with pytest.raises(manage.ManagementError):
-        manage.seed_admin(project.api(), "not-an-email")
+    assert manage.seed_admin(project.api(), "  Max@Example.ORG, anna@example.at ") == 2
+    sql = project.queries[-1]["query"]
+    assert "('anna@example.at'), ('max@example.org')" in sql
+    assert "not in ('anna@example.at', 'max@example.org')" in sql
+    for bad in ["not-an-email", "", "x@example.org'); drop table y; --"]:
+        with pytest.raises(manage.ManagementError):
+            manage.seed_admin(project.api(), bad)
 
 
 def test_configure_auth_and_cleanup():
@@ -226,6 +228,8 @@ class LiveProject:
             return httpx.Response(204)  # RLS: silently matches no rows
         if path == "/rest/v1/submissions":
             return httpx.Response(401, json={"code": "42501"})
+        if path == "/rest/v1/rpc/am_i_admin":
+            return httpx.Response(401, json={"code": "42501"})
         if path == "/rest/v1/public_markets":
             sid = request.url.params["id"].removeprefix("eq.")
             row = self.rows.get(sid)
@@ -248,7 +252,7 @@ def make_live(project):
 def test_smoke_test_passes_and_cleans_up():
     project = LiveProject()
     passed = manage.smoke_test(*make_live(project))
-    assert len(passed) == 8
+    assert len(passed) == 9
     assert project.rows == {}
 
 

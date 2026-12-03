@@ -8,7 +8,7 @@ Commands
                         (with --github-env: mask them and export to later steps)
   migrate               apply backend/migrations/*.sql that are not applied yet
   configure-auth        disable public sign-ups (only the admin account exists)
-  seed-admin EMAIL      allow EMAIL to review submissions and read private data
+  seed-admin EMAILS     make exactly these e-mails (comma-separated) admins
   cleanup               delete rejected and long-past submissions (data minimisation)
   status                counts only (no personal data): submissions by status, users, admins
   smoke-test            check the access rules on the live project as an anonymous app
@@ -153,11 +153,27 @@ def configure_auth(api: ManagementAPI) -> bool:
     return True
 
 
-def seed_admin(api: ManagementAPI, email: str) -> None:
-    email = email.strip().lower()
-    if "@" not in email:
-        raise ManagementError("ADMIN_EMAIL does not look like an e-mail address")
-    api.query("insert into app_private.admins (email) values ($1) on conflict do nothing", [email])
+ADMIN_EMAIL_RE = re.compile(r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$")
+
+
+def parse_admin_emails(value: str) -> list[str]:
+    emails = [e.strip().lower() for e in re.split(r"[,;\s]+", value) if e.strip()]
+    if not emails or not all(ADMIN_EMAIL_RE.match(e) for e in emails):
+        raise ManagementError("ADMIN_EMAIL must contain one or more e-mail addresses")
+    return sorted(set(emails))
+
+
+def seed_admin(api: ManagementAPI, value: str) -> int:
+    """Make exactly these e-mails admins (comma-separated); others lose admin rights."""
+    emails = parse_admin_emails(value)
+    # Addresses are validated against a strict pattern above, so quoting them is safe.
+    listed = ", ".join(f"'{e}'" for e in emails)
+    values = ", ".join(f"('{e}')" for e in emails)
+    api.query(
+        f"insert into app_private.admins (email) values {values} on conflict do nothing;"
+        f"delete from app_private.admins where email not in ({listed});"
+    )
+    return len(emails)
 
 
 CLEANUP_SQL = """
@@ -277,6 +293,10 @@ def smoke_test(api: ManagementAPI, app: httpx.Client) -> list[str]:
 
         r = app.get("/storage/v1/object/authenticated/private/flohmarkt-at/events.json")
         check(r.status_code >= 400, f"private dataset not readable (HTTP {r.status_code})")
+
+        r = app.post("/rest/v1/rpc/am_i_admin", json={})
+        closed = r.status_code in (401, 403, 404)
+        check(closed, f"admin check closed to anonymous (HTTP {r.status_code})")
     finally:
         api.query(delete, [SMOKE_EMAIL])
     return passed
@@ -336,8 +356,8 @@ def main(argv: list[str] | None = None) -> int:
                 "Supabase → Authentication → Sign In / Providers → Allow new users to sign up."
             )
     elif args.command == "seed-admin":
-        seed_admin(api, args.email)
-        print("Admin registered")
+        count = seed_admin(api, args.email)
+        print(f"Admins registered: {count}")
     elif args.command == "cleanup":
         print(f"Deleted {cleanup(api)} old submissions")
     elif args.command == "status":

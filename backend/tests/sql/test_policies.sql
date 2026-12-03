@@ -84,6 +84,7 @@ select pg_temp.expect_error(
   $q$update public.submissions set status = 'approved'$q$, 'permission denied');
 select pg_temp.expect_error('delete from public.submissions', 'permission denied');
 select pg_temp.expect_error('select * from app_private.admins', 'permission denied');
+select pg_temp.expect_error('select public.am_i_admin()', 'permission denied');
 
 -- ── Signed-in user who is not an admin ────────────────────────────────────
 set role authenticated;
@@ -97,6 +98,10 @@ begin
   update public.submissions set status = 'approved';
   get diagnostics n = row_count;
   if n <> 0 then raise exception 'non-admins must not approve'; end if;
+end $$;
+
+do $$ begin
+  if public.am_i_admin() then raise exception 'non-admin reported as admin'; end if;
 end $$;
 
 -- ── Admin ─────────────────────────────────────────────────────────────────
@@ -116,6 +121,7 @@ begin
   if n <> 1 then raise exception 'admin approval failed'; end if;
   update public.submissions set status = 'rejected', review_note = 'Duplikat'
     where title = 'Pfarrflohmarkt';
+  if not public.am_i_admin() then raise exception 'admin not recognised'; end if;
 end $$;
 
 -- ── Public view after approval ────────────────────────────────────────────
