@@ -10,6 +10,7 @@ Commands
   configure-auth        disable public sign-ups (only the admin account exists)
   seed-admin EMAIL      allow EMAIL to review submissions and read private data
   cleanup               delete rejected and long-past submissions (data minimisation)
+  status                counts only (no personal data): submissions by status, users, admins
   smoke-test            check the access rules on the live project as an anonymous app
                         user (submits a test entry, verifies visibility, deletes it)
 """
@@ -175,6 +176,26 @@ def cleanup(api: ManagementAPI) -> int:
     return int(rows[0]["deleted"]) if rows else 0
 
 
+STATUS_SQL = """
+select
+  (select count(*) from public.submissions where status = 'pending')::int as pending,
+  (select count(*) from public.submissions where status = 'approved')::int as approved,
+  (select count(*) from public.submissions where status = 'rejected')::int as rejected,
+  (select count(*) from public.submissions
+    where created_at > now() - interval '2 hours')::int as submitted_last_2h,
+  (select count(*) from public.public_markets)::int as public_now,
+  (select count(*) from auth.users)::int as auth_users,
+  (select count(*) from app_private.admins)::int as admin_emails,
+  (select count(*) from auth.users u
+    join app_private.admins a on a.email = lower(u.email))::int as users_with_admin_rights
+"""
+
+
+def status(api: ManagementAPI) -> dict:
+    rows = api.query(STATUS_SQL)
+    return rows[0] if rows else {}
+
+
 SMOKE_EMAIL = "smoke-test@flohmarkt.invalid"
 
 
@@ -290,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     seed.add_argument("email")
     sub.add_parser("cleanup")
     sub.add_parser("smoke-test")
+    sub.add_parser("status")
     args = ap.parse_args(argv)
 
     api = ManagementAPI(
@@ -318,6 +340,14 @@ def main(argv: list[str] | None = None) -> int:
         print("Admin registered")
     elif args.command == "cleanup":
         print(f"Deleted {cleanup(api)} old submissions")
+    elif args.command == "status":
+        lines = [f"| {key} | {value} |" for key, value in status(api).items()]
+        report = "\n".join(["| | |", "| --- | --- |", *lines])
+        print(report)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a") as fh:
+                fh.write("### Backend status\n\n" + report + "\n")
     elif args.command == "smoke-test":
         keys = project_keys(api)
         for line in smoke_test(api, project_client(keys)):
