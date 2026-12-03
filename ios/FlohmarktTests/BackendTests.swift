@@ -249,6 +249,37 @@ final class AuthStoreTests: XCTestCase {
         XCTAssertEqual(request.url?.query, "grant_type=password")
     }
 
+    func testAdminRightsAreCheckedOnSignIn() async throws {
+        StubURLProtocol.reset { [tokenJSON] request in
+            if request.url?.path == "/rest/v1/rpc/am_i_admin" {
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer new-jwt")
+                return (200, json("false"))
+            }
+            return (200, tokenJSON)
+        }
+        let auth = AuthStore(backend: SupabaseClient(config: config, session: StubURLProtocol.session()),
+                             storage: MemorySessionStorage())
+        try await auth.signIn(email: "helper@example.org", password: "secret")
+        XCTAssertTrue(auth.isSignedIn)
+        XCTAssertEqual(auth.isAdmin, false)
+        let adminToken = await auth.adminAccessToken()
+        XCTAssertNil(adminToken, "non-admins must not get the private data")
+        await auth.signOut()
+        XCTAssertNil(auth.isAdmin)
+    }
+
+    func testAdminGetsAdminToken() async throws {
+        StubURLProtocol.reset { [tokenJSON] request in
+            request.url?.path == "/rest/v1/rpc/am_i_admin" ? (200, json("true")) : (200, tokenJSON)
+        }
+        let auth = AuthStore(backend: SupabaseClient(config: config, session: StubURLProtocol.session()),
+                             storage: MemorySessionStorage())
+        try await auth.signIn(email: "admin@example.org", password: "secret")
+        XCTAssertEqual(auth.isAdmin, true)
+        let adminToken = await auth.adminAccessToken()
+        XCTAssertEqual(adminToken, "new-jwt")
+    }
+
     func testExpiredTokenIsRefreshed() async {
         StubURLProtocol.reset { [tokenJSON] _ in (200, tokenJSON) }
         let expired = AuthSession(accessToken: "old", refreshToken: "r", expiresAt: .distantPast, email: "a@b.at")

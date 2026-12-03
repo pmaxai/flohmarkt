@@ -37,12 +37,14 @@ struct KeychainSessionStorage: SessionStorage {
     }
 }
 
-/// Admin sign-in. Public sign-ups are disabled on the server, so any signed-in
-/// account is the admin; the database checks this again on every request.
+/// Admin sign-in. Accounts are created in the Supabase dashboard; only e-mails
+/// registered as admins may review (checked by the database on every request).
 @MainActor
 @Observable
 final class AuthStore {
     private(set) var session: AuthSession?
+    /// Whether the signed-in account has admin rights; nil until checked.
+    private(set) var isAdmin: Bool?
 
     @ObservationIgnored let backend: SupabaseClient?
     @ObservationIgnored private let storage: SessionStorage
@@ -63,6 +65,27 @@ final class AuthStore {
         )
         self.session = session
         storage.save(session)
+        isAdmin = nil
+        _ = await checkAdmin()
+    }
+
+    /// Asks the server once per session whether this account is an admin.
+    func checkAdmin() async -> Bool {
+        if let isAdmin { return isAdmin }
+        guard let backend, let token = await validAccessToken() else { return false }
+        do {
+            let admin = try await backend.amIAdmin(token: token)
+            isAdmin = admin
+            return admin
+        } catch {
+            return false // not cached: retried next time (e.g. offline)
+        }
+    }
+
+    /// Access token for admin-only requests; nil for non-admins and when signed out.
+    func adminAccessToken() async -> String? {
+        guard await checkAdmin() else { return nil }
+        return await validAccessToken()
     }
 
     func signOut() async {
@@ -70,6 +93,7 @@ final class AuthStore {
             await backend.signOut(token: token)
         }
         session = nil
+        isAdmin = nil
         storage.save(nil)
     }
 
@@ -85,6 +109,7 @@ final class AuthStore {
             return refreshed.accessToken
         } catch let error as SupabaseError where error.isAuthError {
             session = nil // refresh token revoked or expired: sign in again
+            isAdmin = nil
             storage.save(nil)
             return nil
         } catch {

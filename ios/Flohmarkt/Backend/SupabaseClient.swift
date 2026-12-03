@@ -146,6 +146,12 @@ struct SupabaseClient: Sendable {
                            token: token, headers: ["Prefer": "return=minimal"])
     }
 
+    /// Whether the signed-in account may review submissions.
+    func amIAdmin(token: String) async throws -> Bool {
+        let data = try await send("rest/v1/rpc/am_i_admin", method: "POST", body: Data("{}".utf8), token: token)
+        return try JSONDecoder().decode(Bool.self, from: data)
+    }
+
     /// The private flohmarkt.at dataset (admin only).
     func downloadPrivateDataset(token: String) async throws -> Data {
         try await send("storage/v1/object/authenticated/private/flohmarkt-at/events.json", token: token)

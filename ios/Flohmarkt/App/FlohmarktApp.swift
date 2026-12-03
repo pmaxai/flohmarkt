@@ -12,7 +12,7 @@ struct FlohmarktApp: App {
         let backend = BackendConfig.current.map { SupabaseClient(config: $0) }
         let auth = AuthStore(backend: backend)
         let store = MarketStore(backend: backend)
-        store.adminToken = { await auth.validAccessToken() }
+        store.adminToken = { await auth.adminAccessToken() }
         _auth = State(initialValue: auth)
         _store = State(initialValue: store)
     }

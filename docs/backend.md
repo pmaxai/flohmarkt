@@ -31,7 +31,9 @@ The rules are tested against Postgres on every change
    **API key secrets** (read); everything else *No access*.
 4. Authentication → Sign In / Providers → turn off *Allow new users to sign up*
    (the token above is deliberately not allowed to change auth settings).
-5. Repository secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `ADMIN_EMAIL`.
+5. Repository secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `ADMIN_EMAIL`
+   (one or more e-mails, comma-separated; exactly these accounts get admin
+   rights, others lose them on the next setup run).
 6. Run *Actions → Supabase setup* (also runs automatically when migrations change).
 
 What the permissions are used for: *Database* applies migrations, registers the
